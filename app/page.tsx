@@ -10,40 +10,32 @@ import CtaBanner from "@/components/CtaBanner";
 
 export default function HomePage() {
   return (
-    <div className="space-y-0">
-      {/* 1. Hero Section */}
+    <>
+      {/* 1. Hero */}
       <HeroSection />
-
-      {/* 2. Company Credibility Bar */}
+      {/* 2. Credibility */}
       <CredibilityBar />
-
-      {/* 3. About ABIS Teaser */}
+      {/* 3. About teaser */}
       <AboutTeaser />
-
-      {/* 4. Services Showcase (6 distinct experiences) */}
+      {/* 4. Services grid */}
       <ServicesGrid />
-
-      {/* 5. Industries We Serve (20+ sector ecosystem) */}
+      {/* 5. Industries */}
       <IndustryEcosystem />
-
-      {/* 6. Why Choose ABIS (Value proposition & RPC mastery) */}
+      {/* 6. Why ABIS */}
       <WhyChooseAbis />
-
-      {/* 7. Client Logo Showcase (24 verified client logos) */}
+      {/* 7. Client logos */}
       <ClientLogoCarousel />
-
-      {/* 8. Life at ABIS (Real company photography & culture) */}
+      {/* 8. Life at ABIS teaser */}
       <LifeTeaser />
-
-      {/* 9. Final Strategic CTA */}
+      {/* 9. CTA band */}
       <CtaBanner
-        title="Let's Build Something Exceptional Together."
-        subtitle="Whether you need the right talent, strategic workforce solutions or technology expertise, ABIS is ready to help you accelerate your business momentum."
-        primaryButtonText="Discuss Your Requirements"
+        title="Let's Build Something Together"
+        subtitle="Whether you need the right talent, strategic workforce solutions, or technology expertise — ABIS is ready to help."
+        primaryButtonText="Discuss Your Requirement"
         primaryButtonHref="/contact"
         secondaryButtonText="Explore Our Services"
         secondaryButtonHref="/services"
       />
-    </div>
+    </>
   );
 }

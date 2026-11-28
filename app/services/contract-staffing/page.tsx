@@ -1,95 +1,51 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/ServiceDetailTemplate";
 
 export const metadata: Metadata = {
-  title: "Contract Staffing Solutions | Flexible Technical Workforce Scaling",
+  title: "Contract Staffing | Akshaya Business IT Solutions",
   description:
-    "Agile contract technical staffing by Akshaya Business IT Solutions. Deploy pre-vetted engineers, architects, and specialists with rapid turnarounds across India and the USA.",
+    "Agile contract technical staffing by ABIS. Deploy pre-vetted engineers and specialists rapidly across India and the USA.",
+  robots: { index: false, follow: false },
 };
 
 export default function ContractStaffingPage() {
   return (
     <ServiceDetailTemplate
-      slug="contract-staffing"
-      badge="Agile Technical Workforce"
-      title="Contract Staffing Solutions"
-      subtitle="Rapidly deploy pre-screened technical specialists to scale your engineering velocity, manage cyclical demands, and fulfill mission-critical project roadmaps."
-      heroImage="/brand/OS-1.png"
-      tagline="Elastic Engineering Bandwidth Without Administrative Overhead"
-      overview={[
-        "Modern technology initiatives demand elastic capacity. When critical release milestones, legacy modernizations, or specialized silicon verification cycles approach, waiting months for permanent hiring introduces unacceptable business risk.",
-        "Akshaya Business IT Solutions (ABIS) provides agile contract staffing services that empower enterprise organizations to inject specialized technical capability on-demand. We handle end-to-end recruitment, payroll administration, legal compliance, and ongoing talent performance governance.",
-        "Whether you need a standalone technical specialist for a 6-month product sprint or a 50-person engineering cohort deployed across offshore development centers, ABIS delivers rapid, accountable, and legally compliant workforce solutions.",
+      title="Contract Staffing"
+      tagline="Elastic engineering bandwidth, deployed when you need it"
+      image="/brand/OS-1.png"
+      imageAlt="Contract Staffing Solutions"
+      intro="Modern technology initiatives demand flexible capacity. When critical release milestones, legacy modernisation projects, or specialised verification cycles require immediate expertise, ABIS provides pre-screened technical specialists on contract — handling recruitment, payroll administration, legal compliance, and ongoing performance governance so your team can stay focused on delivery."
+      highlights={[
+        "Rapid deployment of domain specialists",
+        "End-to-end payroll and statutory compliance management",
+        "Coverage across India and the USA",
+        "Flexible engagement durations — project-based or ongoing",
+        "IP confidentiality and background verification included",
+        "Single point of accountability for contractor quality",
       ]}
-      challenges={[
+      bodyBlocks={[
         {
-          title: "Sudden Skill Spikes & Immediate Project Deadlines",
-          desc: "Unplanned client deliverables or sudden tech stack migrations require instant domain expertise that internal teams cannot spare.",
+          heading: "Demand Specification",
+          text: "We define precise skill requirements, tooling proficiencies, project duration, and target onboarding timelines in a clear SLA before mobilisation begins.",
         },
         {
-          title: "Complex Multi-State & Cross-Border Compliance",
-          desc: "Navigating labor regulations, statutory benefits, tax withholding, and IP confidentiality across India and the US is high friction.",
+          heading: "Pre-Vetted Contractor Bench",
+          text: "ABIS maintains an active bench of pre-screened specialists across IT, semiconductor, embedded systems, and BFSI — reducing time-to-deploy significantly compared to open-market sourcing.",
         },
         {
-          title: "Contractor Quality Inconsistency & Premature Attrition",
-          desc: "Generic staffing agencies frequently provide unvetted contractors who fail technical benchmarks or abandon projects mid-stream.",
+          heading: "Compliance & Payroll Management",
+          text: "We handle all statutory obligations, tax withholding, benefits administration, and invoicing, removing administrative overhead from your internal teams.",
         },
         {
-          title: "Administrative & Payroll Overhead",
-          desc: "Managing dozens of individual contractor agreements and invoicing schedules distracts corporate leadership from core product roadmaps.",
-        },
-      ]}
-      methodology={[
-        {
-          step: "Phase 01",
-          title: "Demand Specification & SLA Agreement",
-          desc: "We define precise skill requirements, tooling proficiencies, project duration, security clearance protocols, and target onboarding timelines.",
-        },
-        {
-          step: "Phase 02",
-          title: "Pre-Vetted Contractor Bench Mobilization",
-          desc: "We tap into our active bench and pre-screened talent pools, shortlisting candidates verified through technical challenges and previous client reviews.",
-        },
-        {
-          step: "Phase 03",
-          title: "Rapid Client Interview & Selection",
-          desc: "We coordinate rapid video interviews, technical vetting, and rate card finalizations within a compressed 48-to-72-hour window.",
-        },
-        {
-          step: "Phase 04",
-          title: "Onboarding, Compliance & Dedicated Governance",
-          desc: "ABIS assumes full employer-of-record responsibility: statutory benefits, non-disclosure agreements, equipment provisioning, and monthly performance tracking.",
+          heading: "Ongoing Performance Governance",
+          text: "Regular check-ins, structured feedback loops, and clear escalation paths ensure contractor performance remains aligned with project expectations throughout the engagement.",
         },
       ]}
-      capabilities={[
-        {
-          title: "Turnkey Payroll & Statutory Compliance",
-          desc: "Full adherence to PF, ESI, gratuity, statutory tax deductions, and international labor standards with zero client legal liability.",
-        },
-        {
-          title: "Flexible Contract-to-Hire (C2H) Transitions",
-          desc: "Evaluate high-performing contractors in your live production environment before transitioning them seamlessly to your permanent payroll.",
-        },
-        {
-          title: "Dedicated Account & Delivery Managers",
-          desc: "A single point of contact responsible for contractor wellness, SLA reporting, time-sheet approvals, and rapid replacements if needed.",
-        },
-        {
-          title: "Specialized Hardware & Software Talent",
-          desc: "Embedded software, FPGA design, verification, full-stack cloud, DevOps, QA automation, and database administration specialists.",
-        },
-      ]}
-      clientValue={[
-        "Deployment turnarounds as fast as 48 to 72 hours for verified roles",
-        "Zero long-term headcount liability or severance overhead",
-        "Seamless scalability to ramp up or down based on release milestones",
-        "100% statutory and regulatory legal compliance indemnity",
-        "Pre-evaluated technical talent vetted by industry practitioners",
-      ]}
-      relatedServices={[
-        { title: "Permanent Recruitment Services", href: "/services/permanent-recruitment" },
-        { title: "Application Support & Maintenance", href: "/services/application-development" },
-        { title: "Corporate Capability Training", href: "/services/corporate-training" },
+      relatedLinks={[
+        { label: "Permanent Recruitment", href: "/services/permanent-recruitment" },
+        { label: "Executive Search & RPO", href: "/services/executive-search-rpo" },
+        { label: "All Services", href: "/services" },
       ]}
     />
   );

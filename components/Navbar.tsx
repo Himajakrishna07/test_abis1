@@ -21,145 +21,86 @@ import {
 } from "lucide-react";
 
 const servicesList = [
-  {
-    title: "Permanent Recruitment",
-    href: "/services/permanent-recruitment",
-    desc: "End-to-end recruitment cycle mastery for specialized roles",
-    icon: Users,
-    color: "text-accent-fg",
-  },
-  {
-    title: "Contract Staffing",
-    href: "/services/contract-staffing",
-    desc: "Agile, scalable tech talent for rapid project delivery",
-    icon: Briefcase,
-    color: "text-accent-fg",
-  },
-  {
-    title: "Executive Search & RPO",
-    href: "/services/executive-search-rpo",
-    desc: "C-suite leadership placement and outsourced recruitment pipelines",
-    icon: Search,
-    color: "text-indigo-400",
-  },
-  {
-    title: "Corporate Training",
-    href: "/services/corporate-training",
-    desc: "Upskilling and capability building for enterprise teams",
-    icon: GraduationCap,
-    color: "text-emerald-700 dark:text-emerald-400",
-  },
-  {
-    title: "HR Services",
-    href: "/services/hr-services",
-    desc: "Strategic HR advisory, org design, and leadership transformation",
-    icon: HeartHandshake,
-    color: "text-amber-400",
-  },
-  {
-    title: "Application Development",
-    href: "/services/application-development",
-    desc: "Custom enterprise software engineering and support",
-    icon: Code2,
-    color: "text-sky-400",
-  },
+  { title: "Permanent Recruitment", href: "/services/permanent-recruitment", desc: "End-to-end hiring for key technical and managerial roles", icon: Users },
+  { title: "Contract Staffing", href: "/services/contract-staffing", desc: "Scalable tech talent for project-based engagements", icon: Briefcase },
+  { title: "Executive Search & RPO", href: "/services/executive-search-rpo", desc: "Senior leadership placement and outsourced recruitment", icon: Search },
+  { title: "Corporate Training", href: "/services/corporate-training", desc: "Upskilling and capability building for enterprise teams", icon: GraduationCap },
+  { title: "HR Services", href: "/services/hr-services", desc: "Strategic HR advisory and organisational development", icon: HeartHandshake },
+  { title: "Application Development", href: "/services/application-development", desc: "Custom software engineering and post-deployment support", icon: Code2 },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on page route change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMobileOpen(false);
     setServicesOpen(false);
   }, [pathname]);
 
-  const isActive = (path: string) => {
-    if (path === "/" && pathname === "/") return true;
-    if (path !== "/" && pathname.startsWith(path)) return true;
-    return false;
-  };
+  const isActive = (path: string) =>
+    path === "/" ? pathname === "/" : pathname.startsWith(path);
+
+  const navLink = (href: string, label: string) => (
+    <Link
+      href={href}
+      className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-150 ${
+        isActive(href)
+          ? "text-abis-blue bg-abis-pale border border-abis-light font-semibold"
+          : "text-fg-muted hover:text-fg hover:bg-abis-pale"
+      }`}
+    >
+      {label}
+    </Link>
+  );
 
   return (
     <>
-      {/* Top subtle utility strip */}
-      <div className="bg-bg-alt border-b border-theme/60 text-xs text-fg-subtle hidden lg:block">
+      {/* Top utility strip */}
+      <div className="bg-abis-navy text-white text-xs hidden lg:block">
         <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 hover:text-fg-bright transition-colors">
-              <MapPin className="w-3.5 h-3.5 text-accent-fg" />
+          <div className="flex items-center gap-6 text-blue-200">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-3 h-3" />
               Hyderabad &bull; Bengaluru &bull; New Jersey (USA)
             </span>
-            <span className="flex items-center gap-1.5 hover:text-fg-bright transition-colors">
-              <Phone className="w-3.5 h-3.5 text-accent-fg" />
+            <a href="tel:04048546345" className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <Phone className="w-3 h-3" />
               040-48546345
-            </span>
-            <span className="flex items-center gap-1.5 hover:text-fg-bright transition-colors">
-              <Mail className="w-3.5 h-3.5 text-accent-fg" />
+            </a>
+            <a href="mailto:hr@akshayaitsolutions.com" className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <Mail className="w-3 h-3" />
               hr@akshayaitsolutions.com
-            </span>
+            </a>
           </div>
-          <div className="flex items-center gap-4 text-[11px] font-medium tracking-wide">
-            <span className="px-2 py-0.5 rounded-full bg-abis-blue/10 border border-abis-blue/30 text-accent-fg">
-              20+ Years Industry Excellence
-            </span>
-            <span className="text-fg-subtle">Trusted by Fortune 500 & Leading MNCs</span>
-          </div>
+          <span className="text-blue-200 text-[11px] tracking-wide">20+ Years of Industry Experience</span>
         </div>
       </div>
 
-      {/* Main sticky navigation */}
+      {/* Main header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-bg-alt/95 backdrop-blur-md border-b border-theme/60 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] py-3.5"
-            : "bg-bg-alt/80 backdrop-blur-sm border-b border-theme/60 py-4"
+        className={`sticky top-0 z-50 bg-white border-b border-abis-light transition-shadow duration-200 ${
+          scrolled ? "shadow-md" : ""
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Logo variant="white" />
+          <Logo variant="blue" width={160} height={42} />
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-1.5" aria-label="Main Navigation">
-            <Link
-              href="/"
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                isActive("/")
-                  ? "text-accent-fg bg-abis-blue/15 border border-abis-blue/30 font-semibold shadow-[0_0_15px_rgba(32,109,247,0.15)]"
-                  : "text-fg-bright hover:text-fg hover:bg-fg/5"
-              }`}
-            >
-              Home
-            </Link>
+          {/* Desktop nav */}
+          <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
+            {navLink("/", "Home")}
+            {navLink("/who-we-are", "About")}
 
-            <Link
-              href="/who-we-are"
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                isActive("/who-we-are")
-                  ? "text-accent-fg bg-abis-blue/15 border border-abis-blue/30 font-semibold"
-                  : "text-fg-bright hover:text-fg hover:bg-fg/5"
-              }`}
-            >
-              Who We Are
-            </Link>
-
-            {/* Services Dropdown */}
+            {/* Services dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
@@ -167,184 +108,135 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                className={`flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                  pathname.startsWith("/services")
-                    ? "text-accent-fg bg-abis-blue/15 border border-abis-blue/30 font-semibold"
-                    : "text-fg-bright hover:text-fg hover:bg-fg/5"
-                }`}
                 aria-expanded={servicesOpen}
+                aria-haspopup="true"
+                className={`flex items-center gap-1 px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-150 ${
+                  pathname.startsWith("/services")
+                    ? "text-abis-blue bg-abis-pale border border-abis-light font-semibold"
+                    : "text-fg-muted hover:text-fg hover:bg-abis-pale"
+                }`}
               >
-                <span>Services</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    servicesOpen ? "rotate-180 text-accent-fg" : "text-fg-subtle"
-                  }`}
-                />
+                Services
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
               </button>
 
-              {/* Dropdown Menu */}
               {servicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-[580px] bg-surface border border-theme/60 rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] p-4 backdrop-blur-2xl animate-fade-in z-50">
-                  <div className="grid grid-cols-2 gap-2">
+                <div
+                  role="menu"
+                  className="absolute top-full left-0 mt-1 w-[560px] bg-white border border-abis-light rounded-2xl shadow-card-hover p-4 animate-slide-down z-50"
+                >
+                  <div className="grid grid-cols-2 gap-1.5">
                     {servicesList.map((svc) => {
                       const Icon = svc.icon;
                       return (
                         <Link
                           key={svc.href}
                           href={svc.href}
-                          className="group p-3 rounded-xl hover:bg-fg/5 border border-transparent hover:border-theme/60 transition-all flex items-start gap-3"
+                          role="menuitem"
+                          className="group flex items-start gap-3 p-3 rounded-xl hover:bg-abis-pale border border-transparent hover:border-abis-light transition-all"
                         >
-                          <div className="p-2.5 rounded-lg bg-fg/5 group-hover:bg-abis-blue/20 transition-colors">
-                            <Icon className={`w-5 h-5 ${svc.color}`} />
+                          <div className="p-2 rounded-lg bg-abis-pale group-hover:bg-abis-light transition-colors shrink-0">
+                            <Icon className="w-4 h-4 text-abis-blue" />
                           </div>
                           <div>
-                            <div className="text-sm font-semibold text-fg group-hover:text-accent-fg transition-colors flex items-center gap-1">
-                              {svc.title}
-                            </div>
-                            <p className="text-xs text-fg-subtle line-clamp-2 mt-0.5 leading-relaxed">
-                              {svc.desc}
-                            </p>
+                            <div className="text-sm font-semibold text-fg group-hover:text-abis-blue transition-colors">{svc.title}</div>
+                            <p className="text-xs text-fg-subtle mt-0.5 leading-snug">{svc.desc}</p>
                           </div>
                         </Link>
                       );
                     })}
                   </div>
-
-                  <div className="mt-3 pt-3 border-t border-theme/60 flex items-center justify-between px-2 text-xs">
-                    <span className="text-fg-subtle">Looking for all consulting capabilities?</span>
+                  <div className="mt-3 pt-3 border-t border-abis-light flex justify-end">
                     <Link
                       href="/services"
-                      className="text-accent-fg hover:text-accent-fg font-semibold flex items-center gap-1 hover:gap-1.5 transition-all"
+                      className="text-xs font-semibold text-abis-blue hover:text-abis-deep flex items-center gap-1 transition-colors"
                     >
-                      All Services Directory <ArrowRight className="w-3.5 h-3.5" />
+                      All Services <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
               )}
             </div>
 
-            <Link
-              href="/business-practices"
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                isActive("/business-practices")
-                  ? "text-accent-fg bg-abis-blue/15 border border-abis-blue/30 font-semibold"
-                  : "text-fg-bright hover:text-fg hover:bg-fg/5"
-              }`}
-            >
-              Business Practices
-            </Link>
-
-            <Link
-              href="/life-at-abis"
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                isActive("/life-at-abis")
-                  ? "text-accent-fg bg-abis-blue/15 border border-abis-blue/30 font-semibold"
-                  : "text-fg-bright hover:text-fg hover:bg-fg/5"
-              }`}
-            >
-              Life at ABIS
-            </Link>
-
-            <Link
-              href="/careers"
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                isActive("/careers")
-                  ? "text-accent-fg bg-abis-blue/15 border border-abis-blue/30 font-semibold"
-                  : "text-fg-bright hover:text-fg hover:bg-fg/5"
-              }`}
-            >
-              Careers
-            </Link>
-
-            <Link
-              href="/contact"
-              className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                isActive("/contact")
-                  ? "text-accent-fg bg-abis-blue/15 border border-abis-blue/30 font-semibold"
-                  : "text-fg-bright hover:text-fg hover:bg-fg/5"
-              }`}
-            >
-              Contact Us
-            </Link>
+            {navLink("/business-practices", "Industries")}
+            {navLink("/life-at-abis", "Life at ABIS")}
+            {navLink("/careers", "Careers")}
           </nav>
 
-          {/* Action CTAs */}
+          {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/contact"
-              className="relative group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-on-accent bg-abis-blue hover:bg-abis-blue-hover transition-all duration-300 shadow-[0_4px_20px_rgba(32,109,247,0.35)] hover:shadow-[0_6px_25px_rgba(32,109,247,0.55)] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-abis-blue hover:bg-abis-deep transition-colors shadow-btn hover:shadow-btn-hover active:scale-95"
             >
-              <span>Partner With Us</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              Contact Us
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu button */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2 rounded-xl text-fg-muted hover:text-fg hover:bg-fg/5 transition-colors"
-            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="xl:hidden p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-abis-pale transition-colors"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden bg-bg-alt border-b border-theme/60 px-6 py-6 animate-fade-in max-h-[85vh] overflow-y-auto">
-            <nav className="flex flex-col gap-2">
-              <Link
-                href="/"
-                className={`px-4 py-2.5 rounded-lg text-base font-medium ${
-                  isActive("/") ? "bg-abis-blue/15 text-accent-fg border border-abis-blue/30" : "text-fg-bright hover:text-fg hover:bg-fg/5"
-                }`}
-              >
-                Home
-              </Link>
-              <Link
-                href="/who-we-are"
-                className={`px-4 py-2.5 rounded-lg text-base font-medium ${
-                  isActive("/who-we-are")
-                    ? "bg-abis-blue/15 text-accent-fg border border-abis-blue/30"
-                    : "text-fg-bright hover:text-fg hover:bg-fg/5"
-                }`}
-              >
-                Who We Are
-              </Link>
+        {/* Mobile drawer */}
+        {mobileOpen && (
+          <div className="xl:hidden bg-white border-t border-abis-light px-6 py-5 animate-fade-in max-h-[80vh] overflow-y-auto">
+            <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+              {[
+                { href: "/", label: "Home" },
+                { href: "/who-we-are", label: "About" },
+                { href: "/business-practices", label: "Industries" },
+                { href: "/life-at-abis", label: "Life at ABIS" },
+                { href: "/careers", label: "Careers" },
+              ].map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`px-4 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                    isActive(href)
+                      ? "bg-abis-pale text-abis-blue border border-abis-light"
+                      : "text-fg-muted hover:bg-abis-pale hover:text-fg"
+                  }`}
+                >
+                  {label}
+                </Link>
+              ))}
 
-              {/* Mobile Services Accordion */}
-              <div className="border border-theme/60 rounded-xl overflow-hidden my-1">
+              {/* Mobile services accordion */}
+              <div className="border border-abis-light rounded-xl overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setServicesOpen(!servicesOpen)}
-                  className="w-full flex items-center justify-between px-4 py-3 text-base font-medium text-fg bg-fg/5"
+                  className="w-full flex items-center justify-between px-4 py-3 text-base font-medium text-fg bg-abis-offwhite"
+                  aria-expanded={servicesOpen}
                 >
                   <span className="flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-accent-fg" />
+                    <Briefcase className="w-4 h-4 text-abis-blue" />
                     Services
                   </span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      servicesOpen ? "rotate-180 text-accent-fg" : ""
-                    }`}
-                  />
+                  <ChevronDown className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
                 </button>
-
                 {servicesOpen && (
-                  <div className="px-3 py-2 bg-black/30 flex flex-col gap-1 border-t border-theme/60">
+                  <div className="px-3 py-2 bg-abis-pale border-t border-abis-light flex flex-col gap-1">
                     <Link
                       href="/services"
-                      className="px-3 py-2 text-sm font-semibold text-accent-fg flex items-center justify-between hover:bg-fg/5 rounded-lg"
+                      className="px-3 py-2 text-sm font-semibold text-abis-blue flex items-center justify-between hover:bg-white rounded-lg"
                     >
-                      <span>Overview Directory</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      All Services <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     {servicesList.map((svc) => (
                       <Link
                         key={svc.href}
                         href={svc.href}
-                        className="px-3 py-2 text-sm text-fg-muted hover:text-fg hover:bg-fg/5 rounded-lg"
+                        className="px-3 py-2 text-sm text-fg-muted hover:text-fg hover:bg-white rounded-lg transition-colors"
                       >
                         {svc.title}
                       </Link>
@@ -353,57 +245,12 @@ export default function Navbar() {
                 )}
               </div>
 
-              <Link
-                href="/business-practices"
-                className={`px-4 py-2.5 rounded-lg text-base font-medium ${
-                  isActive("/business-practices")
-                    ? "bg-abis-blue/15 text-accent-fg border border-abis-blue/30"
-                    : "text-fg-bright hover:text-fg hover:bg-fg/5"
-                }`}
-              >
-                Business Practices
-              </Link>
-
-              <Link
-                href="/life-at-abis"
-                className={`px-4 py-2.5 rounded-lg text-base font-medium ${
-                  isActive("/life-at-abis")
-                    ? "bg-abis-blue/15 text-accent-fg border border-abis-blue/30"
-                    : "text-fg-bright hover:text-fg hover:bg-fg/5"
-                }`}
-              >
-                Life at ABIS
-              </Link>
-
-              <Link
-                href="/careers"
-                className={`px-4 py-2.5 rounded-lg text-base font-medium ${
-                  isActive("/careers")
-                    ? "bg-abis-blue/15 text-accent-fg border border-abis-blue/30"
-                    : "text-fg-bright hover:text-fg hover:bg-fg/5"
-                }`}
-              >
-                Careers
-              </Link>
-
-              <Link
-                href="/contact"
-                className={`px-4 py-2.5 rounded-lg text-base font-medium ${
-                  isActive("/contact")
-                    ? "bg-abis-blue/15 text-accent-fg border border-abis-blue/30"
-                    : "text-fg-bright hover:text-fg hover:bg-fg/5"
-                }`}
-              >
-                Contact Us
-              </Link>
-
-              <div className="pt-4 border-t border-theme/60 mt-2">
+              <div className="pt-3 border-t border-abis-light mt-1">
                 <Link
                   href="/contact"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-on-accent bg-abis-blue shadow-lg"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full font-semibold text-white bg-abis-blue shadow-btn"
                 >
-                  <span>Partner With Us</span>
-                  <ArrowRight className="w-4 h-4" />
+                  Contact Us <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </nav>

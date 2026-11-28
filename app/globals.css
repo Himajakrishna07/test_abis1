@@ -2,67 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   ABIS — Light-only design system
+   Colors: white, off-white, pale blue, light blue, mid/primary/deep/navy blue
+   ============================================================ */
+
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --bg: 5 9 20;
-  --bg-alt: 7 12 30;
-  --surface: 13 21 48;
-  --surface-2: 17 28 64;
-  --border: 30 44 91;
-  --fg: 255 255 255;
-  --fg-muted: 203 213 225;
-  --fg-subtle: 148 163 184;
-  --accent: 32 109 247;
-  --accent-fg: 75 137 249;
-  --on-accent: 255 255 255;
-  --overlay: 0 0 0;
-  --fg-bright: 226 232 240;
-  --danger: 251 113 133;
-}
-
-html.light {
   color-scheme: light;
-  --bg: 244 246 250;
-  --bg-alt: 236 240 247;
-  --surface: 255 255 255;
-  --surface-2: 241 245 251;
-  --border: 215 222 235;
-  --fg: 15 23 42;
-  --fg-muted: 51 65 85;
-  --fg-subtle: 71 85 105;
-  --accent: 32 109 247;
-  --accent-fg: 29 78 216;
-  --on-accent: 255 255 255;
-  --overlay: 15 23 42;
-  --fg-bright: 51 65 85;
-  --danger: 220 38 38;
+
+  /* Font stacks */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Light palette — white & blue only */
+  --bg:        245 248 253;   /* #F5F8FD off-white */
+  --bg-alt:    255 255 255;   /* #FFFFFF white */
+  --surface:   255 255 255;   /* #FFFFFF white cards */
+  --surface-2: 232 240 251;   /* #E8F0FB pale blue */
+  --border:    207 224 247;   /* #CFE0F7 light blue */
+
+  /* Text — high contrast for WCAG AA */
+  --fg:        10 25 60;      /* deep navy, ~15:1 on white */
+  --fg-muted:  40 72 140;     /* mid blue-gray, ~6:1 */
+  --fg-subtle: 80 112 170;    /* muted blue, ~4.6:1 */
+  --fg-bright: 10 25 60;      /* same as fg */
+
+  /* Accent */
+  --accent:    20 86 200;     /* #1456C8 primary blue */
+  --accent-fg: 20 86 200;     /* #1456C8 */
+  --on-accent: 255 255 255;   /* white text on blue */
+
+  /* Danger */
+  --danger:    185 28 28;
 }
 
-html { scroll-behavior: smooth; color-scheme: dark; }
-html.light { color-scheme: light; }
-body { background-color: rgb(var(--bg)); color: rgb(var(--fg)); font-family: var(--font-sans); overflow-x: hidden; }
-::selection { background: rgb(var(--accent)); color: rgb(var(--on-accent)); }
-::-webkit-scrollbar { width: 10px; }
+/* ---- Base resets ---- */
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+
+::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: rgb(var(--bg-alt)); }
-::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 5px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgb(var(--accent)); }
 
-.glass-panel { background: rgb(var(--surface) / 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgb(var(--border) / 0.60); }
-.glass-panel-hover { transition: all 0.3s cubic-bezier(0.16,1,0.3,1); }
-.glass-panel-hover:hover { background: rgb(var(--surface-2) / 0.85); border-color: rgb(var(--accent) / 0.4); transform: translateY(-4px); box-shadow: 0 20px 40px -15px rgb(var(--accent) / 0.2); }
-.tech-grid { background-size: 40px 40px; background-image: linear-gradient(to right, rgb(var(--fg) / 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--fg) / 0.03) 1px, transparent 1px); }
-.radial-glow { background: radial-gradient(circle at 50% 0%, rgb(var(--accent) / 0.18), transparent 70%); }
-.cyan-glow { background: radial-gradient(circle at 80% 20%, rgba(0,194,255,0.12), transparent 50%); }
-.text-gradient-blue { background: linear-gradient(135deg, rgb(var(--fg)) 0%, rgb(var(--accent-fg)) 50%, rgb(var(--accent)) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-.text-gradient-cyan { background: linear-gradient(135deg, rgb(var(--fg)) 0%, rgb(var(--accent-fg)) 50%, rgb(var(--accent)) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-html.light .text-gradient-blue { background: linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#206DF7 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-html.light .text-gradient-cyan { background: linear-gradient(135deg,#0F172A 0%,#1D4ED8 60%,#206DF7 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-.logo-light-variant { display: none; }
-html.light .logo-dark-variant { display: none; }
-html.light .logo-light-variant { display: flex; }
-.on-dark, .on-dark * { color: #fff !important; }
-.text-on-accent, .text-on-accent * { color: rgb(var(--on-accent)) !important; }
-input, textarea, select { background-color: rgb(var(--surface)); color: rgb(var(--fg)); border-color: rgb(var(--border)); }
+/* ---- Focus ring ---- */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Form inputs ---- */
+input, textarea, select {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--fg));
+  border-color: rgb(var(--border));
+}
 input::placeholder, textarea::placeholder { color: rgb(var(--fg-subtle)); }
-input:focus, textarea:focus, select:focus { border-color: rgb(var(--accent)); outline: none; box-shadow: 0 0 0 2px rgb(var(--accent) / 0.15); }
+input:focus, textarea:focus, select:focus {
+  border-color: rgb(var(--accent));
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(20, 86, 200, 0.12);
+}
+
+/* ---- Utility classes ---- */
+.text-gradient-blue {
+  background: linear-gradient(135deg, #082A66 0%, #1456C8 60%, #2F6FD6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-bg-white  { background-color: #FFFFFF; }
+.section-bg-pale   { background-color: #F5F8FD; }
+.section-bg-blue   { background-color: #E8F0FB; }
+.section-bg-navy   { background-color: #082A66; }
+.section-bg-deep   { background-color: #0B3D91; }
+
+/* Card style */
+.card {
+  background: #FFFFFF;
+  border: 1px solid rgb(var(--border));
+  border-radius: 14px;
+  box-shadow: 0 2px 16px 0 rgba(20,86,200,0.07);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 32px -4px rgba(20,86,200,0.18);
+  border-color: rgba(20,86,200,0.3);
+  transform: translateY(-2px);
+}
+
+/* Blue accent line */
+.accent-line {
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: #1456C8;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+/* Thin blue top border on card highlight */
+.card-top-accent {
+  border-top: 3px solid #1456C8;
+}
+
+/* Responsive motion — reduce for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

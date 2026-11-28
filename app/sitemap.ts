@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next";
 
+// PREVIEW SAFETY: No canonical URLs pointing at akshayaitsolutions.com until owner approves.
+// Uses env var NEXT_PUBLIC_SITE_URL; falls back to preview domain placeholder.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://akshayaitsolutions.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://test-abis1.vercel.app";
   const lastModified = new Date();
 
   const routes = [
@@ -23,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified,
-    changeFrequency: route === "" ? "weekly" : "monthly",
+    changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
     priority: route === "" ? 1.0 : route.startsWith("/services") ? 0.8 : 0.7,
   }));
 }

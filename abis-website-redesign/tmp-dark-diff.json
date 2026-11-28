@@ -1,0 +1,366 @@
+[
+  {
+    "route": "home",
+    "viewport": "1440x900",
+    "changedPercent": 3.003,
+    "baseline": [
+      1440,
+      8671
+    ],
+    "current": [
+      1440,
+      8671
+    ]
+  },
+  {
+    "route": "home",
+    "viewport": "390x844",
+    "changedPercent": 2.276,
+    "baseline": [
+      390,
+      18604
+    ],
+    "current": [
+      390,
+      18604
+    ]
+  },
+  {
+    "route": "who-we-are",
+    "viewport": "1440x900",
+    "changedPercent": 3.098,
+    "baseline": [
+      1440,
+      4645
+    ],
+    "current": [
+      1440,
+      4645
+    ]
+  },
+  {
+    "route": "who-we-are",
+    "viewport": "390x844",
+    "changedPercent": 2.72,
+    "baseline": [
+      390,
+      8157
+    ],
+    "current": [
+      390,
+      8157
+    ]
+  },
+  {
+    "route": "services",
+    "viewport": "1440x900",
+    "changedPercent": 0.976,
+    "baseline": [
+      1440,
+      6297
+    ],
+    "current": [
+      1440,
+      6297
+    ]
+  },
+  {
+    "route": "services",
+    "viewport": "390x844",
+    "changedPercent": 1.354,
+    "baseline": [
+      390,
+      11328
+    ],
+    "current": [
+      390,
+      11328
+    ]
+  },
+  {
+    "route": "services_permanent-recruitment",
+    "viewport": "1440x900",
+    "changedPercent": 0.677,
+    "baseline": [
+      1440,
+      3929
+    ],
+    "current": [
+      1440,
+      3929
+    ]
+  },
+  {
+    "route": "services_permanent-recruitment",
+    "viewport": "390x844",
+    "changedPercent": 0.992,
+    "baseline": [
+      390,
+      7229
+    ],
+    "current": [
+      390,
+      7229
+    ]
+  },
+  {
+    "route": "services_contract-staffing",
+    "viewport": "1440x900",
+    "changedPercent": 0.662,
+    "baseline": [
+      1440,
+      4040
+    ],
+    "current": [
+      1440,
+      4040
+    ]
+  },
+  {
+    "route": "services_contract-staffing",
+    "viewport": "390x844",
+    "changedPercent": 0.978,
+    "baseline": [
+      390,
+      7324
+    ],
+    "current": [
+      390,
+      7324
+    ]
+  },
+  {
+    "route": "services_executive-search-rpo",
+    "viewport": "1440x900",
+    "changedPercent": 0.678,
+    "baseline": [
+      1440,
+      3968
+    ],
+    "current": [
+      1440,
+      3968
+    ]
+  },
+  {
+    "route": "services_executive-search-rpo",
+    "viewport": "390x844",
+    "changedPercent": 0.987,
+    "baseline": [
+      390,
+      7410
+    ],
+    "current": [
+      390,
+      7410
+    ]
+  },
+  {
+    "route": "services_corporate-training",
+    "viewport": "1440x900",
+    "changedPercent": 0.665,
+    "baseline": [
+      1440,
+      4064
+    ],
+    "current": [
+      1440,
+      4064
+    ]
+  },
+  {
+    "route": "services_corporate-training",
+    "viewport": "390x844",
+    "changedPercent": 0.984,
+    "baseline": [
+      390,
+      7509
+    ],
+    "current": [
+      390,
+      7509
+    ]
+  },
+  {
+    "route": "services_hr-services",
+    "viewport": "1440x900",
+    "changedPercent": 0.658,
+    "baseline": [
+      1440,
+      4072
+    ],
+    "current": [
+      1440,
+      4072
+    ]
+  },
+  {
+    "route": "services_hr-services",
+    "viewport": "390x844",
+    "changedPercent": 0.977,
+    "baseline": [
+      390,
+      7442
+    ],
+    "current": [
+      390,
+      7442
+    ]
+  },
+  {
+    "route": "services_application-development",
+    "viewport": "1440x900",
+    "changedPercent": 0.658,
+    "baseline": [
+      1440,
+      4092
+    ],
+    "current": [
+      1440,
+      4092
+    ]
+  },
+  {
+    "route": "services_application-development",
+    "viewport": "390x844",
+    "changedPercent": 0.979,
+    "baseline": [
+      390,
+      7430
+    ],
+    "current": [
+      390,
+      7430
+    ]
+  },
+  {
+    "route": "business-practices",
+    "viewport": "1440x900",
+    "changedPercent": 2.829,
+    "baseline": [
+      1440,
+      4390
+    ],
+    "current": [
+      1440,
+      4390
+    ]
+  },
+  {
+    "route": "business-practices",
+    "viewport": "390x844",
+    "changedPercent": 2.58,
+    "baseline": [
+      390,
+      8014
+    ],
+    "current": [
+      390,
+      8014
+    ]
+  },
+  {
+    "route": "life-at-abis",
+    "viewport": "1440x900",
+    "changedPercent": 2.752,
+    "baseline": [
+      1440,
+      4527
+    ],
+    "current": [
+      1440,
+      4527
+    ]
+  },
+  {
+    "route": "life-at-abis",
+    "viewport": "390x844",
+    "changedPercent": 2.827,
+    "baseline": [
+      390,
+      7829
+    ],
+    "current": [
+      390,
+      7829
+    ]
+  },
+  {
+    "route": "careers",
+    "viewport": "1440x900",
+    "changedPercent": 0.681,
+    "baseline": [
+      1440,
+      3955
+    ],
+    "current": [
+      1440,
+      3955
+    ]
+  },
+  {
+    "route": "careers",
+    "viewport": "390x844",
+    "changedPercent": 0.919,
+    "baseline": [
+      390,
+      6894
+    ],
+    "current": [
+      390,
+      6894
+    ]
+  },
+  {
+    "route": "contact",
+    "viewport": "1440x900",
+    "changedPercent": 0.866,
+    "baseline": [
+      1440,
+      2155
+    ],
+    "current": [
+      1440,
+      2155
+    ]
+  },
+  {
+    "route": "contact",
+    "viewport": "390x844",
+    "changedPercent": 1.09,
+    "baseline": [
+      390,
+      4364
+    ],
+    "current": [
+      390,
+      4364
+    ]
+  },
+  {
+    "route": "not-a-real-page",
+    "viewport": "1440x900",
+    "changedPercent": 0.625,
+    "baseline": [
+      1440,
+      1292
+    ],
+    "current": [
+      1440,
+      1292
+    ]
+  },
+  {
+    "route": "not-a-real-page",
+    "viewport": "390x844",
+    "changedPercent": 0.839,
+    "baseline": [
+      390,
+      2089
+    ],
+    "current": [
+      390,
+      2089
+    ]
+  }
+]

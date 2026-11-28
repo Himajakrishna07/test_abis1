@@ -1,48 +1,36 @@
 import Link from "next/link";
-import { ArrowLeft, Home, Search, HelpCircle } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Page Not Found | Akshaya Business IT Solutions",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center py-20 px-6 tech-grid text-center">
-      <div className="max-w-xl mx-auto space-y-6 p-8 rounded-3xl bg-surface border border-theme/60 shadow-2xl">
-        <div className="inline-block px-4 py-1.5 rounded-full bg-abis-blue/15 border border-abis-blue/30 text-accent-fg font-mono text-xs font-semibold">
-          Error 404 &bull; Page Not Found
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-fg tracking-tight">
-          Looking for Something Specific?
-        </h1>
-
-        <p className="text-sm text-fg-muted leading-relaxed">
-          The requested page could not be located on the Akshaya Business IT Solutions portal. It may have moved or been updated during our platform modernization.
+    <main className="min-h-screen bg-white flex flex-col items-center justify-center px-6 text-center">
+      <div className="max-w-lg space-y-6">
+        <div className="text-8xl font-extrabold text-abis-pale select-none">404</div>
+        <h1 className="text-3xl font-bold text-fg">Page not found</h1>
+        <p className="text-base text-fg-muted leading-relaxed">
+          The page you are looking for may have been moved, renamed, or removed.
+          Please check the URL or return to the homepage.
         </p>
-
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-xs text-on-accent bg-abis-blue hover:bg-abis-blue-hover transition-colors shadow-lg"
+            className="inline-flex items-center justify-center rounded-full bg-abis-blue text-white px-6 py-3 text-sm font-semibold hover:bg-abis-deep transition-colors"
           >
-            <Home className="w-4 h-4" />
-            <span>Return to Homepage</span>
+            Back to Home
           </Link>
-
-          <Link
-            href="/services"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-xs text-fg-muted hover:text-fg bg-fg/5 hover:bg-fg/5 border border-theme/60 transition-colors"
-          >
-            <Search className="w-4 h-4 text-accent-fg" />
-            <span>Browse Services</span>
-          </Link>
-
           <Link
             href="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-xs text-fg-muted hover:text-fg bg-fg/5 hover:bg-fg/5 border border-theme/60 transition-colors"
+            className="inline-flex items-center justify-center rounded-full border border-abis-light text-abis-blue px-6 py-3 text-sm font-semibold hover:bg-abis-pale transition-colors"
           >
-            <HelpCircle className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-            <span>Contact Support</span>
+            Contact Us
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,65 +1,24 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 interface LogoProps {
-  variant?: "light" | "dark" | "white";
-  className?: string;
+  variant?: "blue" | "white";
   width?: number;
   height?: number;
 }
 
-export default function Logo({
-  variant = "white",
-  className = "",
-  width = 180,
-  height = 48,
-}: LogoProps) {
+export default function Logo({ variant = "blue", width = 160, height = 42 }: LogoProps) {
+  const src = variant === "white" ? "/brand/Akshaya_white.png" : "/brand/Akshaya_blue-1.svg";
   return (
-    <Link
-      href="/"
-      className={`inline-flex items-center gap-2 group transition-opacity hover:opacity-95 ${className}`}
-      aria-label="Akshaya Business IT Solutions Home"
-    >
-      <div className="relative flex items-center">
-        {/* We have both official Akshaya_blue-1.svg and Akshaya_white.png in public/brand */}
-        {variant === "white" ? (
-          <>
-            <div className="logo-dark-variant flex items-center">
-              {/* High fidelity container with white logo on dark navbar/footer */}
-              <Image
-                src="/brand/Akshaya_white.png"
-                alt="Akshaya Business IT Solutions"
-                width={width}
-                height={height}
-                className="h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(32,109,247,0.2)]"
-                priority
-              />
-            </div>
-            <div className="logo-light-variant hidden items-center">
-              {/* Crisp blue/dark logo on light navbar/footer */}
-              <Image
-                src="/brand/Akshaya_blue-1.svg"
-                alt="Akshaya Business IT Solutions"
-                width={width}
-                height={height}
-                className="h-10 w-auto object-contain"
-                priority
-              />
-            </div>
-          </>
-        ) : (
-          <div className="flex items-center bg-surface p-1.5 rounded-lg border border-theme/60">
-            <Image
-              src="/brand/Akshaya_blue-1.svg"
-              alt="Akshaya Business IT Solutions"
-              width={width}
-              height={height}
-              className="h-9 w-auto object-contain"
-              priority
-            />
-          </div>
-        )}
-      </div>
+    <Link href="/" aria-label="Akshaya Business IT Solutions — Home">
+      <Image
+        src={src}
+        alt="Akshaya Business IT Solutions (ABIS) logo"
+        width={width}
+        height={height}
+        className="h-auto object-contain"
+        priority
+      />
     </Link>
   );
 }

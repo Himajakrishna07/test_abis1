@@ -3,83 +3,63 @@ import { ShieldCheck, Users, Cpu, Settings2, FastForward, CheckCircle2 } from "l
 const pillars = [
   {
     icon: ShieldCheck,
-    title: "Two Decades of Proven Industry Excellence",
-    description:
-      "Since the early 2000s, ABIS has steered enterprise clients through evolving technology paradigms and workforce dynamics, delivering uncompromised quality across every recruitment engagement.",
+    title: "Two Decades of Proven Experience",
+    desc: "Since the early 2000s, ABIS has partnered with enterprises through evolving technology and workforce cycles, delivering quality across every engagement.",
   },
   {
     icon: Users,
-    title: "Enduring, Trusted Client Partnerships",
-    description:
-      "We operate as an integrated extension of our clients' human capital and engineering teams. Our relationships are built on multi-year delivery trust, transparency, and accountability.",
+    title: "Trusted Client Relationships",
+    desc: "We work as an integrated extension of our clients' teams — with multi-year delivery trust, transparency, and clear accountability.",
   },
   {
     icon: Cpu,
-    title: "Deep Technical & Vertical Specialization",
-    description:
-      "Our talent consultants possess specialized domain expertise across semiconductors, VLSI, embedded software, cloud architectures, BFSI fintech, and industrial engineering.",
+    title: "Deep Technical Specialisation",
+    desc: "Our consultants have domain expertise in semiconductors, embedded software, cloud, fintech, industrial engineering, and more.",
   },
   {
     icon: Settings2,
-    title: "Configurable & Adaptive Delivery Models",
-    description:
-      "Whether you require high-volume contract staffing for a release cycle, discreet executive leadership placement, or enterprise-wide RPO, our models flex to your specific organizational constraints.",
+    title: "Flexible Delivery Models",
+    desc: "Whether you need high-volume contract staffing, executive search, or enterprise-wide RPO, our models adapt to your constraints.",
   },
   {
     icon: FastForward,
-    title: "Recruitment Process Cycle (RPC) Optimization",
-    description:
-      "We systematically resolve friction points across the hiring lifecycle — compressing turnaround times, eliminating candidate ghosting, and boosting offer-to-joining ratios.",
+    title: "Recruitment Process Optimisation",
+    desc: "We resolve friction across the hiring lifecycle — reducing time-to-hire, minimising dropouts, and improving offer-to-joining ratios.",
   },
   {
     icon: CheckCircle2,
-    title: "Multi-Continental Delivery Footprint",
-    description:
-      "Synchronized teams across Hyderabad, Bengaluru, and New Jersey allow cross-border sourcing, 24/7 coverage, and compliant international deployment.",
+    title: "Multi-Location Delivery",
+    desc: "Teams across Hyderabad, Bengaluru, and New Jersey enable cross-border sourcing, broader coverage, and compliant deployment.",
   },
 ];
 
 export default function WhyChooseAbis() {
   return (
-    <section className="py-24 bg-bg-alt relative tech-grid overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-abis-blue/15 rounded-full blur-[160px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-abis-blue/10 border border-abis-blue/30 text-accent-fg text-xs font-semibold uppercase tracking-wider">
-            Client-Oriented Value Proposition
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-fg tracking-tight">
-            Why Enterprise Leaders <span className="text-gradient-blue">Choose ABIS.</span>
+    <section className="section-bg-white py-20 border-b border-abis-light">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Header */}
+        <div className="max-w-2xl mb-14">
+          <span className="accent-line" />
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight mb-4">
+            Why Enterprises{" "}
+            <span className="text-gradient-blue">Choose ABIS</span>
           </h2>
-
           <p className="text-base text-fg-muted leading-relaxed">
-            In an era of generic staffing agencies, ABIS stands apart as a specialized consulting partner focused on sustained business momentum and technical precision.
+            In a crowded market, ABIS stands apart as a focused consulting partner built on domain depth, consistent delivery, and long-term relationships.
           </p>
         </div>
 
-        {/* 6 Key Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon;
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {pillars.map((p, i) => {
+            const Icon = p.icon;
             return (
-              <div
-                key={idx}
-                className="p-8 rounded-3xl bg-surface border border-theme/60 hover:border-abis-blue/40 transition-all duration-300 group hover:-translate-y-1 hover:shadow-[0_15px_35px_-10px_rgba(32,109,247,0.2)] flex flex-col justify-between"
-              >
-                <div>
-                  <div className="p-3.5 rounded-2xl bg-fg/5 text-accent-fg group-hover:bg-abis-blue group-hover:text-on-accent transition-all duration-300 w-fit mb-6">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-fg mb-3 group-hover:text-accent-fg transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-fg-muted leading-relaxed">
-                    {pillar.description}
-                  </p>
+              <div key={i} className="card p-7 flex flex-col gap-4 group">
+                <div className="p-3 rounded-xl bg-abis-pale group-hover:bg-abis-blue transition-colors w-fit">
+                  <Icon className="w-5 h-5 text-abis-blue group-hover:text-white transition-colors" />
                 </div>
+                <h3 className="text-base font-bold text-fg group-hover:text-abis-blue transition-colors">{p.title}</h3>
+                <p className="text-sm text-fg-muted leading-relaxed">{p.desc}</p>
               </div>
             );
           })}

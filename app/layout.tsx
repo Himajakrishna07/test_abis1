@@ -2,97 +2,71 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
-import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://akshayaitsolutions.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://test-abis1.vercel.app"),
   title: {
-    default: "Akshaya Business IT Solutions (ABIS) | Enterprise IT Consulting & Staffing",
+    default: "Akshaya Business IT Solutions (ABIS) | IT Consulting & Staffing",
     template: "%s | Akshaya Business IT Solutions (ABIS)",
   },
   description:
-    "Akshaya Business IT Solutions (ABIS) is an established IT consulting and staffing partner with 20+ years of industry experience across India (Hyderabad, Bengaluru) and the USA. Specialized in Permanent Recruitment, Contract Staffing, Executive Search & RPO, Corporate Training, HR Consulting, and Application Development.",
+    "Akshaya Business IT Solutions (ABIS) — IT consulting and staffing partner with 20+ years of experience across India and the USA. Services: Permanent Recruitment, Contract Staffing, Executive Search & RPO, Corporate Training, HR Advisory, and Application Development.",
   keywords: [
     "Akshaya Business IT Solutions",
     "ABIS",
     "IT Consulting",
     "Permanent Recruitment",
-    "Contract Staffing India USA",
+    "Contract Staffing",
     "Executive Search",
-    "Recruitment Process Outsourcing",
     "RPO",
     "Corporate Training",
     "HR Consulting",
-    "Semiconductor Staffing",
-    "VLSI Recruitment",
     "Hyderabad IT Staffing",
     "Bengaluru Tech Recruitment",
   ],
   authors: [{ name: "Akshaya Business IT Solutions" }],
   creator: "Akshaya Business IT Solutions",
   publisher: "Akshaya Business IT Solutions",
-  formatDetection: {
-    email: true,
-    address: true,
-    telephone: true,
+  formatDetection: { email: true, address: true, telephone: true },
+  // PREVIEW SAFETY: noindex until site owner approves go-live
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://akshayaitsolutions.com",
     siteName: "Akshaya Business IT Solutions (ABIS)",
-    title: "Akshaya Business IT Solutions | Building Businesses Through People & Technology",
+    title: "Akshaya Business IT Solutions | IT Consulting & Staffing",
     description:
-      "Enterprise IT Consulting, Permanent Recruitment, Contract Staffing, RPO, and Corporate Training. 20+ years of proven delivery across India and the USA.",
+      "IT Consulting, Permanent Recruitment, Contract Staffing, RPO, and Corporate Training. 20+ years of delivery across India and the USA.",
     images: [
       {
         url: "/brand/Life_AT_ABIS.webp",
         width: 1200,
         height: 630,
-        alt: "Akshaya Business IT Solutions - Enterprise IT Solutions",
+        alt: "Akshaya Business IT Solutions team",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Akshaya Business IT Solutions (ABIS)",
-    description: "Building Businesses Through People, Technology & Innovation.",
+    description: "IT Consulting & Staffing — 20+ years across India and the USA.",
     images: ["/brand/Life_AT_ABIS.webp"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("abis-theme");var r=document.documentElement;if(t==="light"){r.classList.remove("dark");r.classList.add("light");r.style.colorScheme="light";}}catch(e){}`,
-          }}
-        />
-      </head>
-      <body className="bg-bg text-fg antialiased min-h-screen flex flex-col justify-between selection:bg-abis-blue selection:text-on-accent">
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-bg text-fg antialiased">
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />
         <BackToTop />
-        <ThemeToggle />
       </body>
     </html>
   );

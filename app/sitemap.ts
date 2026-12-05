@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { jobs } from "@/data/jobs";
 
 // PREVIEW SAFETY: No canonical URLs pointing at akshayaitsolutions.com until owner approves.
 // Uses env var NEXT_PUBLIC_SITE_URL; falls back to preview domain placeholder.
@@ -25,7 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
   ];
 
-  return staticRoutes.map((route) => ({
+  const jobRoutes = jobs.map((job) => `/careers/${job.id}`);
+
+  return [...staticRoutes, ...jobRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified,
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),

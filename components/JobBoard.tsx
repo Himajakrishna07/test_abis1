@@ -154,7 +154,7 @@ export default function JobBoard({ jobs }: JobBoardProps) {
           </div>
           <div className="space-y-2 max-w-lg mx-auto">
             <h3 className="text-lg font-bold text-fg">
-              No openings posted right now. Send your profile to hr@akshayaitsolutions.com
+              No openings posted right now. Send your profile to career@akshayaitsolutions.com
             </h3>
             <p className="text-sm text-fg-muted">
               Share your updated resume and domain interests directly with our recruitment team.
@@ -162,7 +162,7 @@ export default function JobBoard({ jobs }: JobBoardProps) {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href="mailto:hr@akshayaitsolutions.com?subject=Candidate%20Profile%20Submission"
+              href="mailto:career@akshayaitsolutions.com?subject=Candidate%20Profile%20Submission"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-abis-blue hover:bg-abis-deep transition-colors shadow-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:ring-offset-2"
             >
               <Mail className="w-4 h-4" />

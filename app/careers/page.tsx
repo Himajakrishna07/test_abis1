@@ -27,7 +27,7 @@ export default function CareersPage() {
     <>
       <PageHeader
         title="Build Your Future With ABIS"
-        subtitle="Join a team passionate about innovation, collaboration, and excellence."
+        subtitle="Join a team passionate about innovation, collaboration, and excellence. For job opportunities, email career@akshayaitsolutions.com."
         breadcrumbs={[{ label: "Careers" }]}
       />
 
@@ -95,7 +95,7 @@ export default function CareersPage() {
 
       <CtaBanner
         title="Let's Build the Future Together"
-        subtitle="Interested in joining ABIS or partnering with our team? Send your profile to hr@akshayaitsolutions.com."
+        subtitle="Interested in joining ABIS or partnering with our team? Send your profile to career@akshayaitsolutions.com."
         primaryButtonText="Contact Us"
         primaryButtonHref="/contact"
         secondaryButtonText="Explore Services"

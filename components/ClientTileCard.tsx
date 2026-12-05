@@ -18,13 +18,14 @@ export default function ClientTileCard({
   isDuplicate = false,
 }: ClientTileCardProps) {
   const isLinked = Boolean(client.url);
-  const sizeClass = variant === "marquee" ? "w-44 h-24 shrink-0" : "w-full h-24";
+  const sizeClass =
+    variant === "marquee" ? "w-[220px] h-[100px] shrink-0" : "w-full h-[100px]";
   const hiddenDupClass =
     variant === "marquee" && isDuplicate ? "motion-reduce:hidden" : "";
-  const paddingClass = client.logo ? "px-5 py-4" : "px-4 py-3 text-center";
+  const paddingClass = client.logo ? "px-6 py-4" : "px-5 py-3 text-center";
 
   const baseClass = [
-    "group/tile relative flex items-center justify-center rounded-card bg-white border border-abis-light shadow-card transition-all duration-200",
+    "group/tile relative flex items-center justify-center rounded-2xl bg-white border border-abis-light shadow-card transition-all duration-200",
     sizeClass,
     paddingClass,
     hiddenDupClass,
@@ -42,18 +43,18 @@ export default function ClientTileCard({
         <Image
           src={client.logo}
           alt={`${client.name} logo`}
-          width={128}
-          height={48}
-          sizes={variant === "marquee" ? "128px" : "(max-width: 640px) 140px, 128px"}
+          width={152}
+          height={54}
+          sizes={variant === "marquee" ? "152px" : "(max-width: 640px) 140px, 152px"}
           className={
             isLinked
-              ? "max-h-12 max-w-[128px] w-auto h-auto object-contain grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100 transition-all duration-200"
-              : "max-h-12 max-w-[128px] w-auto h-auto object-contain grayscale opacity-80 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100"
+              ? "max-h-[54px] max-w-[152px] w-auto h-auto object-contain grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100 transition-all duration-200"
+              : "max-h-[54px] max-w-[152px] w-auto h-auto object-contain grayscale opacity-80 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100"
           }
         />
       ) : (
         <span
-          className={`text-xs sm:text-[13px] font-semibold text-abis-navy leading-snug line-clamp-3 transition-colors duration-200 ${
+          className={`text-xs sm:text-sm font-semibold text-abis-navy leading-snug line-clamp-3 transition-colors duration-200 ${
             isLinked
               ? "group-hover/tile:text-abis-blue group-focus-visible/tile:text-abis-blue"
               : ""
@@ -66,7 +67,7 @@ export default function ClientTileCard({
       {isLinked && (
         <ArrowUpRight
           aria-hidden="true"
-          className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 text-abis-blue opacity-0 group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100 [@media(hover:none)]:opacity-70 transition-opacity duration-200"
+          className="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 text-abis-blue opacity-0 group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100 [@media(hover:none)]:opacity-70 transition-opacity duration-200"
         />
       )}
     </>

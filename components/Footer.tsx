@@ -2,6 +2,21 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { MapPin, Mail, Globe2, ArrowRight } from "lucide-react";
 
+const LINKEDIN_URL = "https://www.linkedin.com/company/67987576/";
+
+function LinkedInIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="w-4 h-4 shrink-0"
+      aria-hidden="true"
+    >
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="bg-abis-navy text-white" aria-label="Site footer">
@@ -13,6 +28,18 @@ export default function Footer() {
             <p className="text-sm text-blue-200 leading-relaxed max-w-sm">
               Akshaya Business IT Solutions (ABIS) is a leading IT Staffing, Recruitment, Semiconductor Engineering, Digital Transformation, and Workforce Solutions company helping enterprises build future-ready teams.
             </p>
+            <div className="pt-1">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Akshaya Business IT Solutions on LinkedIn (opens in a new tab)"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-900/60 border border-blue-700 text-xs font-semibold text-blue-100 hover:bg-abis-blue hover:text-white hover:border-abis-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-light transition-colors"
+              >
+                <LinkedInIcon />
+                <span>LinkedIn</span>
+              </a>
+            </div>
           </div>
 
           {/* Services */}
@@ -61,7 +88,7 @@ export default function Footer() {
 
           {/* Locations & Contact */}
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-wide mb-4">Locations</h3>
+            <h3 className="text-white font-semibold text-sm uppercase tracking-wide mb-4">Locations &amp; Contact</h3>
             <div className="space-y-3 text-sm text-blue-200 leading-relaxed">
               <p className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-abis-light shrink-0" aria-hidden="true" />
@@ -75,12 +102,28 @@ export default function Footer() {
                 <Globe2 className="w-4 h-4 text-abis-light shrink-0" aria-hidden="true" />
                 <span>USA</span>
               </p>
-              <div className="pt-2 space-y-2 text-xs">
-                <a href="mailto:hr@akshayaitsolutions.com" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <Mail className="w-3.5 h-3.5 text-abis-light shrink-0" aria-hidden="true" />
-                  <span>hr@akshayaitsolutions.com</span>
-                </a>
-                <p className="text-blue-200">www.akshayaitsolutions.com</p>
+              <div className="pt-2 space-y-2.5 text-xs">
+                <div>
+                  <span className="block text-blue-300 font-medium">For any queries</span>
+                  <a
+                    href="mailto:hr@akshayaitsolutions.com"
+                    className="inline-flex items-center gap-1.5 text-blue-100 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-abis-light shrink-0" aria-hidden="true" />
+                    <span>hr@akshayaitsolutions.com</span>
+                  </a>
+                </div>
+                <div>
+                  <span className="block text-blue-300 font-medium">For job opportunities</span>
+                  <a
+                    href="mailto:career@akshayaitsolutions.com"
+                    className="inline-flex items-center gap-1.5 text-blue-100 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-abis-light shrink-0" aria-hidden="true" />
+                    <span>career@akshayaitsolutions.com</span>
+                  </a>
+                </div>
+                <p className="text-blue-200 pt-0.5">www.akshayaitsolutions.com</p>
               </div>
             </div>
           </div>
@@ -89,13 +132,30 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-blue-300">
           <div className="flex flex-wrap items-center gap-5">
-            <a href="mailto:hr@akshayaitsolutions.com" className="flex items-center gap-1.5 hover:text-white transition-colors">
+            <a
+              href="mailto:hr@akshayaitsolutions.com"
+              className="flex items-center gap-1.5 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"
+            >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" /> hr@akshayaitsolutions.com
+            </a>
+            <a
+              href="mailto:career@akshayaitsolutions.com"
+              className="flex items-center gap-1.5 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" /> career@akshayaitsolutions.com
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Akshaya Business IT Solutions on LinkedIn (opens in a new tab)"
+              className="flex items-center gap-1.5 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"
+            >
+              <LinkedInIcon /> LinkedIn
             </a>
             <span className="flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" /> Hyderabad &bull; Bengaluru &bull; USA
             </span>
-            <span>www.akshayaitsolutions.com</span>
           </div>
           <p className="text-center md:text-right">
             &copy; {new Date().getFullYear()} Akshaya Business IT Solutions (ABIS). All rights reserved.

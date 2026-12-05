@@ -47,6 +47,7 @@ export default function Footer() {
               {[
                 { label: "Who We Are", href: "/who-we-are" },
                 { label: "Industries", href: "/industries" },
+                { label: "Clients", href: "/clients" },
                 { label: "Life at ABIS", href: "/life-at-abis" },
                 { label: "Careers", href: "/careers" },
                 { label: "Contact Us", href: "/contact" },

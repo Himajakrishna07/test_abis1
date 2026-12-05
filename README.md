@@ -25,6 +25,7 @@ Corporate website for **Akshaya Business IT Solutions (ABIS)** built with Next.j
 - `/semiconductor` — Akshaya Semiconductor Services (Chip to Cloud)
 - `/automotive` — Automotive & Mobility Solutions
 - `/industries` — Industries We Serve (8 core sectors)
+- `/clients` — Trusted by Industry Leaders (`data/clients.ts`)
 - `/business-practices` — Preserved Industries route
 - `/life-at-abis` — Life at ABIS & Why Work With Us
 - `/careers` — Careers page with filterable Job Board (`data/jobs.ts`)

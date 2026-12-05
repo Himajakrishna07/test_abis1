@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/semiconductor",
     "/automotive",
     "/industries",
+    "/clients",
     "/business-practices",
     "/life-at-abis",
     "/careers",

@@ -194,6 +194,7 @@ export default function Navbar() {
             {navLink("/semiconductor", "Semiconductor")}
             {navLink("/automotive", "Automotive")}
             {navLink("/industries", "Industries")}
+            {navLink("/clients", "Clients")}
             {navLink("/careers", "Careers")}
           </nav>
 
@@ -230,6 +231,7 @@ export default function Navbar() {
                 { href: "/semiconductor", label: "Semiconductor" },
                 { href: "/automotive", label: "Automotive" },
                 { href: "/industries", label: "Industries" },
+                { href: "/clients", label: "Clients" },
                 { href: "/careers", label: "Careers" },
               ].map(({ href, label }) => (
                 <Link

@@ -12,21 +12,56 @@ import {
   Briefcase,
   Search,
   GraduationCap,
-  HeartHandshake,
   Code2,
+  Building2,
   ArrowRight,
-  Phone,
   Mail,
   MapPin,
 } from "lucide-react";
 
 const servicesList = [
-  { title: "Permanent Recruitment", href: "/services/permanent-recruitment", desc: "End-to-end hiring for key technical and managerial roles", icon: Users },
-  { title: "Contract Staffing", href: "/services/contract-staffing", desc: "Scalable tech talent for project-based engagements", icon: Briefcase },
-  { title: "Executive Search & RPO", href: "/services/executive-search-rpo", desc: "Senior leadership placement and outsourced recruitment", icon: Search },
-  { title: "Corporate Training", href: "/services/corporate-training", desc: "Upskilling and capability building for enterprise teams", icon: GraduationCap },
-  { title: "HR Services", href: "/services/hr-services", desc: "Strategic HR advisory and organisational development", icon: HeartHandshake },
-  { title: "Application Development", href: "/services/application-development", desc: "Custom software engineering and post-deployment support", icon: Code2 },
+  {
+    title: "Direct Hire / Permanent Staffing",
+    href: "/services/permanent-recruitment",
+    desc: "Attract and retain top talent through specialized permanent recruitment solutions",
+    icon: Users,
+  },
+  {
+    title: "Staff Augmentation",
+    href: "/services/contract-staffing",
+    desc: "Contract staffing, C2H, dedicated teams, and managed workforce models",
+    icon: Briefcase,
+  },
+  {
+    title: "Recruitment Process Outsourcing (RPO)",
+    href: "/services/executive-search-rpo#rpo",
+    desc: "End-to-end recruitment management to improve recruiting efficiency",
+    icon: Search,
+  },
+  {
+    title: "Vendor On-Premise (VOP)",
+    href: "/services/contract-staffing#vop",
+    desc: "Dedicated recruitment teams working directly with client stakeholders",
+    icon: Building2,
+  },
+  {
+    title: "Executive Search",
+    href: "/services/executive-search-rpo#executive-search",
+    desc: "Leadership hiring solutions for senior management and executive roles",
+    icon: Search,
+  },
+  {
+    title: "Corporate Training",
+    href: "/services/corporate-training",
+    desc: "Technical and professional development programmes for enterprise teams",
+    icon: GraduationCap,
+  },
+  {
+    title: "Application Development & Managed Services",
+    href: "/services/application-development",
+    desc: "Enterprise applications, managed support, and cloud & DevOps services",
+    icon: Code2,
+  },
 ];
 
 export default function Navbar() {
@@ -52,7 +87,7 @@ export default function Navbar() {
   const navLink = (href: string, label: string) => (
     <Link
       href={href}
-      className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-150 ${
+      className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap ${
         isActive(href)
           ? "text-abis-blue bg-abis-pale border border-abis-light font-semibold"
           : "text-fg-muted hover:text-fg hover:bg-abis-pale"
@@ -70,18 +105,14 @@ export default function Navbar() {
           <div className="flex items-center gap-6 text-blue-200">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-3 h-3" />
-              Hyderabad &bull; Bengaluru &bull; New Jersey (USA)
+              Hyderabad &bull; Bengaluru &bull; USA
             </span>
-            <a href="tel:04048546345" className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Phone className="w-3 h-3" />
-              040-48546345
-            </a>
             <a href="mailto:hr@akshayaitsolutions.com" className="flex items-center gap-1.5 hover:text-white transition-colors">
               <Mail className="w-3 h-3" />
               hr@akshayaitsolutions.com
             </a>
           </div>
-          <span className="text-blue-200 text-[11px] tracking-wide">20+ Years of Industry Experience</span>
+          <span className="text-blue-200 text-[11px] tracking-wide">Talent, Technology &amp; Workforce Solutions</span>
         </div>
       </div>
 
@@ -93,11 +124,10 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Logo variant="blue" width={160} height={42} />
+          <Logo variant="blue" width={155} height={40} />
 
           {/* Desktop nav */}
-          <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
-            {navLink("/", "Home")}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {navLink("/who-we-are", "About")}
 
             {/* Services dropdown */}
@@ -110,7 +140,8 @@ export default function Navbar() {
                 type="button"
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
-                className={`flex items-center gap-1 px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-150 ${
+                onClick={() => setServicesOpen((prev) => !prev)}
+                className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap ${
                   pathname.startsWith("/services")
                     ? "text-abis-blue bg-abis-pale border border-abis-light font-semibold"
                     : "text-fg-muted hover:text-fg hover:bg-abis-pale"
@@ -123,16 +154,17 @@ export default function Navbar() {
               {servicesOpen && (
                 <div
                   role="menu"
-                  className="absolute top-full left-0 mt-1 w-[560px] bg-white border border-abis-light rounded-2xl shadow-card-hover p-4 animate-slide-down z-50"
+                  className="absolute top-full left-0 mt-1 w-[600px] bg-white border border-abis-light rounded-2xl shadow-card-hover p-4 animate-slide-down z-50"
                 >
                   <div className="grid grid-cols-2 gap-1.5">
                     {servicesList.map((svc) => {
                       const Icon = svc.icon;
                       return (
                         <Link
-                          key={svc.href}
+                          key={svc.title}
                           href={svc.href}
                           role="menuitem"
+                          onClick={() => setServicesOpen(false)}
                           className="group flex items-start gap-3 p-3 rounded-xl hover:bg-abis-pale border border-transparent hover:border-abis-light transition-all"
                         >
                           <div className="p-2 rounded-lg bg-abis-pale group-hover:bg-abis-light transition-colors shrink-0">
@@ -149,6 +181,7 @@ export default function Navbar() {
                   <div className="mt-3 pt-3 border-t border-abis-light flex justify-end">
                     <Link
                       href="/services"
+                      onClick={() => setServicesOpen(false)}
                       className="text-xs font-semibold text-abis-blue hover:text-abis-deep flex items-center gap-1 transition-colors"
                     >
                       All Services <ArrowRight className="w-3.5 h-3.5" />
@@ -158,8 +191,9 @@ export default function Navbar() {
               )}
             </div>
 
-            {navLink("/business-practices", "Industries")}
-            {navLink("/life-at-abis", "Life at ABIS")}
+            {navLink("/semiconductor", "Semiconductor")}
+            {navLink("/automotive", "Automotive")}
+            {navLink("/industries", "Industries")}
             {navLink("/careers", "Careers")}
           </nav>
 
@@ -167,7 +201,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-abis-blue hover:bg-abis-deep transition-colors shadow-btn hover:shadow-btn-hover active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-abis-blue hover:bg-abis-deep transition-colors shadow-btn hover:shadow-btn-hover active:scale-95 whitespace-nowrap"
             >
               Contact Us
               <ArrowRight className="w-4 h-4" />
@@ -178,7 +212,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="xl:hidden p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-abis-pale transition-colors"
+            className="lg:hidden p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-abis-pale transition-colors"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -188,13 +222,14 @@ export default function Navbar() {
 
         {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="xl:hidden bg-white border-t border-abis-light px-6 py-5 animate-fade-in max-h-[80vh] overflow-y-auto">
+          <div className="lg:hidden bg-white border-t border-abis-light px-6 py-5 animate-fade-in max-h-[80vh] overflow-y-auto">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {[
                 { href: "/", label: "Home" },
                 { href: "/who-we-are", label: "About" },
-                { href: "/business-practices", label: "Industries" },
-                { href: "/life-at-abis", label: "Life at ABIS" },
+                { href: "/semiconductor", label: "Semiconductor" },
+                { href: "/automotive", label: "Automotive" },
+                { href: "/industries", label: "Industries" },
                 { href: "/careers", label: "Careers" },
               ].map(({ href, label }) => (
                 <Link
@@ -211,7 +246,7 @@ export default function Navbar() {
               ))}
 
               {/* Mobile services accordion */}
-              <div className="border border-abis-light rounded-xl overflow-hidden">
+              <div className="border border-abis-light rounded-xl overflow-hidden mt-1">
                 <button
                   type="button"
                   onClick={() => setServicesOpen(!servicesOpen)}
@@ -234,7 +269,7 @@ export default function Navbar() {
                     </Link>
                     {servicesList.map((svc) => (
                       <Link
-                        key={svc.href}
+                        key={svc.title}
                         href={svc.href}
                         className="px-3 py-2 text-sm text-fg-muted hover:text-fg hover:bg-white rounded-lg transition-colors"
                       >
@@ -245,7 +280,7 @@ export default function Navbar() {
                 )}
               </div>
 
-              <div className="pt-3 border-t border-abis-light mt-1">
+              <div className="pt-3 border-t border-abis-light mt-2">
                 <Link
                   href="/contact"
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full font-semibold text-white bg-abis-blue shadow-btn"

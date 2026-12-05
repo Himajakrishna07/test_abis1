@@ -1,32 +1,46 @@
 import Link from "next/link";
 import { ArrowRight, Users, Briefcase } from "lucide-react";
 
+const expertiseItems = [
+  { label: "Permanent Staffing", href: "/services/permanent-recruitment" },
+  { label: "Staff Augmentation", href: "/services/contract-staffing" },
+  { label: "Recruitment Process Outsourcing (RPO)", href: "/services/executive-search-rpo#rpo" },
+  { label: "Semiconductor Engineering Services", href: "/semiconductor" },
+  { label: "Automotive Engineering Solutions", href: "/automotive" },
+  { label: "Application Development & Managed Services", href: "/services/application-development" },
+];
+
 export default function HeroSection() {
   return (
-    <section className="section-bg-white py-20 lg:py-28 border-b border-abis-light">
+    <section className="section-bg-white py-16 lg:py-24 border-b border-abis-light">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left: Copy */}
-          <div className="space-y-7">
+          <div className="lg:col-span-7 space-y-6">
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-abis-pale border border-abis-light text-abis-blue text-xs font-semibold tracking-wide uppercase">
-              <span className="w-2 h-2 rounded-full bg-abis-blue animate-pulse" />
-              IT Consulting &amp; Staffing — 20+ Years
+              <span className="w-2 h-2 rounded-full bg-abis-blue" />
+              Talent, Technology &amp; Workforce Solutions
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-fg">
-              Building Businesses Through{" "}
-              <span className="text-gradient-blue">People &amp; Technology.</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-tight leading-[1.12] text-fg">
+              Transforming Businesses Through{" "}
+              <span className="text-gradient-blue">Talent, Technology &amp; Innovation</span>
             </h1>
 
-            {/* Sub-line */}
-            <p className="text-lg text-fg-muted leading-relaxed max-w-xl">
-              ABIS partners with enterprises across India and the USA to deliver talent solutions, workforce services, and application support — with over two decades of proven results.
-            </p>
+            {/* Intro paragraphs from CEO outline */}
+            <div className="space-y-4 text-base sm:text-lg text-fg-muted leading-relaxed max-w-2xl">
+              <p>
+                Akshaya Business IT Solutions (ABIS) is a leading IT Staffing, Recruitment, Semiconductor Engineering, Digital Transformation, and Workforce Solutions company helping enterprises build future-ready teams and accelerate business growth.
+              </p>
+              <p className="text-base text-fg-subtle leading-relaxed">
+                We partner with Fortune 500 companies, Global Capability Centres (GCCs), Product Engineering Organisations, AI, Embedded Semiconductor Companies, Automotive OEMs, and Technology Leaders to deliver exceptional talent and end-to-end business solutions.
+              </p>
+            </div>
 
-            {/* Audience paths */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            {/* Audience paths + Primary CTA */}
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/contact"
                 className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm text-white bg-abis-blue hover:bg-abis-deep transition-colors shadow-btn hover:shadow-btn-hover active:scale-95"
@@ -43,52 +57,44 @@ export default function HeroSection() {
                 Find a Career
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-            </div>
-
-            {/* Trust signals */}
-            <div className="pt-4 border-t border-abis-light grid grid-cols-3 gap-4 text-xs text-fg-subtle">
-              <div className="text-center">
-                <div className="text-2xl font-extrabold text-abis-blue">20+</div>
-                <div>Years of Experience</div>
-              </div>
-              <div className="text-center border-x border-abis-light">
-                <div className="text-2xl font-extrabold text-abis-blue">3</div>
-                <div>Office Locations</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-extrabold text-abis-blue">6</div>
-                <div>Service Lines</div>
-              </div>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-sm text-fg-muted bg-abis-offwhite border border-abis-light hover:text-abis-blue hover:bg-abis-pale transition-colors"
+              >
+                Explore Services
+              </Link>
             </div>
           </div>
 
-          {/* Right: Services preview card */}
-          <div className="relative hidden lg:block">
-            <div className="card card-top-accent p-8 space-y-4">
-              <div className="text-xs font-semibold text-abis-blue uppercase tracking-wider mb-2">Our Services</div>
-              {[
-                "Permanent Recruitment",
-                "Contract Staffing",
-                "Executive Search & RPO",
-                "Corporate Training & HR",
-                "Application Development",
-              ].map((svc, i) => (
-                <div key={i} className="flex items-center gap-3 py-2 border-b border-abis-pale last:border-0">
-                  <span className="w-2 h-2 rounded-full bg-abis-blue shrink-0" />
-                  <span className="text-sm font-medium text-fg">{svc}</span>
-                </div>
-              ))}
+          {/* Right: Our Expertise quick links card */}
+          <div className="lg:col-span-5 relative">
+            <div className="card card-top-accent p-7 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="text-xs font-semibold text-abis-blue uppercase tracking-wider">Core Focus Areas</div>
+                <span className="text-xs font-medium text-fg-subtle">India &amp; USA</span>
+              </div>
+              <div className="divide-y divide-abis-pale">
+                {expertiseItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="flex items-center justify-between py-2.5 text-sm font-medium text-fg hover:text-abis-blue transition-colors group"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="w-2 h-2 rounded-full bg-abis-blue shrink-0" />
+                      {item.label}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-abis-mid opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                  </Link>
+                ))}
+              </div>
               <Link
                 href="/services"
-                className="flex items-center justify-between pt-2 text-sm font-semibold text-abis-blue hover:text-abis-deep transition-colors group"
+                className="flex items-center justify-between pt-2 border-t border-abis-light text-sm font-semibold text-abis-blue hover:text-abis-deep transition-colors group"
               >
-                Explore all services
+                View full expertise &amp; services
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-            </div>
-            {/* Decorative floating badge */}
-            <div className="absolute -top-4 -right-4 bg-abis-blue text-white text-xs font-semibold px-4 py-2 rounded-full shadow-btn">
-              India &amp; USA
             </div>
           </div>
         </div>

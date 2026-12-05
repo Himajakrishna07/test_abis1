@@ -1,29 +1,42 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import CtaBanner from "@/components/CtaBanner";
-import Image from "next/image";
+import { CheckCircle2, Info, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Life at ABIS",
-  description: "Discover the culture, team, and work environment at Akshaya Business IT Solutions (ABIS).",
+  description:
+    "Build Your Future With ABIS — Learning Culture, Career Growth Opportunities, Industry Exposure, Leadership Mentorship, Recognition Programs, and Diverse Workforce.",
+  robots: { index: false, follow: false },
 };
+
+const whyWorkWithUs = [
+  "Learning Culture",
+  "Career Growth Opportunities",
+  "Industry Exposure",
+  "Leadership Mentorship",
+  "Recognition Programs",
+  "Diverse Workforce",
+];
 
 export default function LifeAtAbisPage() {
   return (
     <>
       <PageHeader
         title="Life at ABIS"
-        subtitle="A collaborative team, meaningful work, and a commitment to growth — for our people and our clients."
+        subtitle="Join a team passionate about innovation, collaboration, and excellence."
         breadcrumbs={[{ label: "Life at ABIS" }]}
       />
 
       <section className="section-bg-white py-16 border-b border-abis-light">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="rounded-2xl overflow-hidden shadow-card-hover">
+            <div className="rounded-2xl overflow-hidden shadow-card-hover border border-abis-light">
               <Image
                 src="/brand/Life_AT_ABIS.webp"
-                alt="ABIS team at work"
+                alt="ABIS team collaborating"
                 width={650}
                 height={430}
                 className="w-full h-auto object-cover"
@@ -31,30 +44,74 @@ export default function LifeAtAbisPage() {
             </div>
             <div className="space-y-5">
               <span className="accent-line" />
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-fg">Working at ABIS</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-fg">Why Work With Us?</h2>
               <p className="text-base text-fg-muted leading-relaxed">
-                At ABIS, we believe that good work starts with good people. Our team is collaborative, experienced, and genuinely invested in the outcomes we deliver — for clients and for the candidates we place.
+                Build your future with Akshaya Business IT Solutions (ABIS). Join a team passionate about innovation, collaboration, and excellence across technology, staffing, and engineering services.
               </p>
-              <p className="text-base text-fg-muted leading-relaxed">
-                We invest in learning, encourage open communication, and give our team the support they need to do great work. If you are looking for a place where your contributions matter, we would like to hear from you.
-              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {whyWorkWithUs.map((item) => (
+                  <div key={item} className="flex items-center gap-2.5 text-sm font-medium text-fg">
+                    <CheckCircle2 className="w-4 h-4 text-abis-blue shrink-0" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+              <div className="pt-2">
+                <Link
+                  href="/careers"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-abis-blue hover:text-abis-deep transition-colors group"
+                >
+                  Browse Open Roles <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <section className="section-bg-pale py-14 border-b border-abis-light">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            <Image src="/brand/ABIS03.jpg" alt="ABIS office" width={580} height={360} className="rounded-2xl w-full h-auto object-cover shadow-card" />
-            <Image src="/brand/ABIS_04.jpg" alt="ABIS team" width={580} height={360} className="rounded-2xl w-full h-auto object-cover shadow-card" />
+            <Image src="/brand/ABIS03.jpg" alt="ABIS office workspace" width={580} height={360} className="rounded-2xl w-full h-auto object-cover shadow-card border border-abis-light" />
+            <Image src="/brand/ABIS_04.jpg" alt="ABIS team gathering" width={580} height={360} className="rounded-2xl w-full h-auto object-cover shadow-card border border-abis-light" />
+          </div>
+
+          <div className="rounded-2xl bg-white border border-abis-light p-5 flex items-start gap-3 text-sm text-fg-muted shadow-card">
+            <Info className="w-4 h-4 text-abis-blue shrink-0 mt-0.5" />
+            <div>
+              <span className="font-semibold text-fg">Employee Milestones &amp; Case Studies — Content pending from ABIS.</span>{" "}
+              Verified employee milestone stories and spotlights will be added once approved by ABIS.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-bg-white py-12 border-b border-abis-light">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-lg font-bold text-fg mb-4">Related Pages</h2>
+          <div className="flex flex-wrap gap-3">
+            {[
+              { label: "Careers & Job Board", href: "/careers" },
+              { label: "Who We Are", href: "/who-we-are" },
+              { label: "Services", href: "/services" },
+              { label: "Contact Us", href: "/contact" },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium bg-abis-pale text-abis-blue border border-abis-light hover:bg-abis-light transition-colors"
+              >
+                {link.label}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       <CtaBanner
-        title="Join Our Team"
-        subtitle="Explore current opportunities or send us your profile for future consideration."
+        title="Build Your Future With ABIS"
+        subtitle="Explore career opportunities or share your profile with our talent team."
         primaryButtonText="View Careers"
         primaryButtonHref="/careers"
         secondaryButtonText="Contact Us"

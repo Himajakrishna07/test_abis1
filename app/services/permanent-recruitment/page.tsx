@@ -2,49 +2,44 @@ import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/ServiceDetailTemplate";
 
 export const metadata: Metadata = {
-  title: "Permanent Recruitment | Akshaya Business IT Solutions",
+  title: "Direct Hire / Permanent Staffing",
   description:
-    "End-to-end permanent recruitment services by ABIS. We identify, evaluate, and secure engineering and technical talent across IT, Semiconductor, BFSI, and Automotive sectors.",
+    "Direct Hire and Permanent Staffing solutions by Akshaya Business IT Solutions (ABIS) across Software, Cloud, Data & AI, Semiconductor, Automotive, Cyber Security, SAP & ERP, and Product Development.",
   robots: { index: false, follow: false },
 };
 
 export default function PermanentRecruitmentPage() {
   return (
     <ServiceDetailTemplate
-      title="Permanent Recruitment"
-      tagline="Strategic talent acquisition for long-term organisational fit"
+      title="Direct Hire / Permanent Staffing"
+      tagline="Attract and retain top talent through specialized permanent recruitment solutions"
       image="/brand/Recruitment-Services.png"
-      imageAlt="Permanent Recruitment Services"
-      intro="Permanent hiring is about securing institutional knowledge, leadership potential, and technical velocity — not simply filling a headcount. ABIS partners with MNCs, captive R&D centres, and global innovators to identify and secure engineering and managerial talent across competitive verticals. Our consultants bring deep familiarity with semiconductor architectures, embedded systems, enterprise cloud, and BFSI platforms, enabling precise candidate matching that shortens onboarding ramps."
+      imageAlt="Direct Hire and Permanent Staffing"
+      intro="We help organisations attract and retain top talent through specialized permanent recruitment solutions. Our dedicated recruitment teams deliver industry-specific hiring support with fast turnaround times and compliance-driven processes."
       highlights={[
-        "Deep specialisation in IT, Semiconductor, BFSI, and Automotive sectors",
-        "Passive talent sourcing through a two-decade proprietary network",
-        "Multi-tier technical and cultural competency assessment",
-        "Offer governance and post-joining engagement support",
-        "India and USA hiring coverage",
-        "Replacement assurance on confirmed placements",
+        "Software Development",
+        "Cloud & Infrastructure",
+        "Data & AI",
+        "Semiconductor",
+        "Automotive Engineering",
+        "Cyber Security",
+        "SAP & ERP",
+        "Product Development",
       ]}
       bodyBlocks={[
         {
-          heading: "Role Calibration",
-          text: "We analyse the technical architecture, team dynamics, reporting structures, and exact competency matrix with your engineering leadership before sourcing begins.",
+          heading: "Industry-Specific Recruitment Expertise",
+          text: "Our specialized recruitment teams understand the technical requirements of Software Development, Cloud & Infrastructure, Data & AI, Semiconductor, Automotive Engineering, Cyber Security, SAP & ERP, and Product Development roles.",
         },
         {
-          heading: "Passive Talent Sourcing",
-          text: "Leveraging our proprietary network and structured search methodologies, we engage high-performing passive candidates across target benchmark organisations.",
-        },
-        {
-          heading: "Candidate Assessment",
-          text: "Candidates go through rigorous screening covering technical problem-solving, domain depth, communication fluency, and career aspirations — so only well-matched profiles reach your interview stage.",
-        },
-        {
-          heading: "Offer & Onboarding Support",
-          text: "We manage offer negotiations, counter-offer mitigation, and post-acceptance engagement to reduce drop-offs and improve day-one joining rates.",
+          heading: "PAN-India Network & Global Delivery",
+          text: "With a PAN-India talent network presence across multiple locations and operations supporting Hyderabad, Bengaluru, and USA clients, we connect enterprises with vetted permanent professionals.",
         },
       ]}
       relatedLinks={[
-        { label: "Contract Staffing", href: "/services/contract-staffing" },
+        { label: "Staff Augmentation & VOP", href: "/services/contract-staffing" },
         { label: "Executive Search & RPO", href: "/services/executive-search-rpo" },
+        { label: "Semiconductor Services", href: "/semiconductor" },
         { label: "All Services", href: "/services" },
       ]}
     />

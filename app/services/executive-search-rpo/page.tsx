@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/ServiceDetailTemplate";
 
 export const metadata: Metadata = {
-  title: "Executive Search & RPO | Akshaya Business IT Solutions",
+  title: "Executive Search & RPO",
   description:
-    "Discreet senior leadership placement and scalable Recruitment Process Outsourcing by ABIS across India and the USA.",
+    "Recruitment Process Outsourcing (RPO) and Executive Search solutions by Akshaya Business IT Solutions (ABIS) for senior leadership and enterprise hiring.",
   robots: { index: false, follow: false },
 };
 
@@ -12,39 +12,32 @@ export default function ExecutiveSearchRpoPage() {
   return (
     <ServiceDetailTemplate
       title="Executive Search & RPO"
-      tagline="Senior leadership placement and scalable recruitment outsourcing"
+      tagline="End-to-end recruitment management and leadership hiring solutions"
       image="/brand/Executive-Search.png"
       imageAlt="Executive Search and RPO"
-      intro="Identifying senior technology and business leaders requires a different approach from standard hiring. ABIS brings discreet, research-driven executive search for director and VP-level roles, combined with Recruitment Process Outsourcing (RPO) solutions that act as an institutional extension of your internal talent team — handling end-to-end recruitment operations at scale across India and the USA."
+      intro="ABIS partners with enterprises through Recruitment Process Outsourcing (RPO) and Executive Search — delivering end-to-end hiring management to improve recruiting efficiency alongside dedicated leadership search for senior management and executive positions."
       highlights={[
-        "Discreet search for senior technology and business leadership roles",
-        "Full RPO engagement — embedded within your talent operations",
-        "Market research, competitor benchmarking, and confidential outreach",
-        "Replacement assurance on confirmed senior placements",
-        "Coverage across India and the USA",
-        "Structured candidate briefing and board-ready presentation formats",
+        "RPO: Talent Acquisition & Employer Branding",
+        "RPO: Candidate Screening & Recruitment Marketing",
+        "RPO: Hiring Analytics & Onboarding Support",
+        "Executive Search: CEO, CTO, CIO",
+        "Executive Search: VP Engineering & Delivery Head",
+        "Executive Search: Business Unit Head & Practice Director",
       ]}
       bodyBlocks={[
         {
+          heading: "Recruitment Process Outsourcing (RPO)",
+          text: "End-to-end recruitment management designed to reduce cost-per-hire and improve recruiting efficiency. Our RPO Services cover Talent Acquisition, Employer Branding, Candidate Screening, Recruitment Marketing, Hiring Analytics, and Onboarding Support.",
+        },
+        {
           heading: "Executive Search",
-          text: "Our executive search practice focuses on director, VP, and senior engineering leadership positions. We conduct confidential market mapping, engage passive candidates through trusted relationships, and present rigorously assessed shortlists.",
-        },
-        {
-          heading: "Recruitment Process Outsourcing",
-          text: "For organisations with high-volume or ongoing hiring needs, our RPO model embeds ABIS consultants within your talent acquisition function — managing job briefings, sourcing, screening, scheduling, and offer management end to end.",
-        },
-        {
-          heading: "Confidentiality & Compliance",
-          text: "All executive searches are conducted with strict confidentiality protocols. Candidate data is handled in accordance with applicable data protection requirements across India and the USA.",
-        },
-        {
-          heading: "Reporting & Accountability",
-          text: "Clients receive structured progress updates, pipeline visibility, and time-to-fill tracking throughout the engagement — ensuring full transparency at every stage.",
+          text: "Leadership hiring solutions for senior management and executive positions, including CEO, CTO, CIO, VP Engineering, Delivery Head, Business Unit Head, and Practice Director.",
         },
       ]}
       relatedLinks={[
-        { label: "Permanent Recruitment", href: "/services/permanent-recruitment" },
-        { label: "Contract Staffing", href: "/services/contract-staffing" },
+        { label: "Direct Hire / Permanent Staffing", href: "/services/permanent-recruitment" },
+        { label: "Staff Augmentation & VOP", href: "/services/contract-staffing" },
+        { label: "Who We Are", href: "/who-we-are" },
         { label: "All Services", href: "/services" },
       ]}
     />

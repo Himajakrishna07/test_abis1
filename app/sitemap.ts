@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://test-abis1.vercel.app";
   const lastModified = new Date();
 
-  const routes = [
+  const staticRoutes = [
     "",
     "/who-we-are",
     "/services",
@@ -16,13 +16,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/corporate-training",
     "/services/hr-services",
     "/services/application-development",
+    "/semiconductor",
+    "/automotive",
+    "/industries",
     "/business-practices",
     "/life-at-abis",
     "/careers",
     "/contact",
   ];
 
-  return routes.map((route) => ({
+  return staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified,
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),

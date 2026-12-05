@@ -1,35 +1,55 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Users, Briefcase, Search, GraduationCap, HeartHandshake, Code2 } from "lucide-react";
+import { ArrowRight, Users, Briefcase, Search, Building2, GraduationCap, Code2 } from "lucide-react";
 
 export const servicesData = [
   {
     id: "permanent-recruitment",
-    title: "Permanent Recruitment",
+    title: "Direct Hire / Permanent Staffing",
     href: "/services/permanent-recruitment",
     image: "/brand/Recruitment-Services.png",
-    tagline: "Precision hiring for long-term impact",
-    desc: "End-to-end talent acquisition for key technical and managerial roles, optimised for quality, fit, and retention.",
+    tagline: "Software, Cloud, Data & AI, Semiconductor, Automotive, Cyber Security",
+    desc: "We help organisations attract and retain top talent through specialized permanent recruitment solutions.",
     icon: Users,
-    badge: "Full-Time Talent",
+    badge: "Recruitment",
   },
   {
     id: "contract-staffing",
-    title: "Contract Staffing",
+    title: "Staff Augmentation",
     href: "/services/contract-staffing",
     image: "/brand/OS-1.png",
-    tagline: "Scalable workforce for every project",
-    desc: "Specialist technical talent delivered fast — for project sprints, peak demand, or long-term contracts.",
+    tagline: "Contract Staffing, C2H, Dedicated Teams & Managed Workforce",
+    desc: "Scale teams quickly with highly skilled professionals deployed based on project requirements.",
     icon: Briefcase,
-    badge: "Agile Workforce",
+    badge: "Workforce",
   },
   {
-    id: "executive-search-rpo",
-    title: "Executive Search & RPO",
-    href: "/services/executive-search-rpo",
+    id: "rpo",
+    title: "Recruitment Process Outsourcing (RPO)",
+    href: "/services/executive-search-rpo#rpo",
     image: "/brand/Executive-Search.png",
-    tagline: "Leadership search and outsourced hiring",
-    desc: "Discreet senior leadership search and configurable Recruitment Process Outsourcing for enterprise teams.",
+    tagline: "Talent Acquisition, Employer Branding, Screening & Onboarding",
+    desc: "End-to-end recruitment management designed to reduce cost-per-hire and improve recruiting efficiency.",
+    icon: Search,
+    badge: "RPO",
+  },
+  {
+    id: "vop",
+    title: "Vendor On-Premise (VOP)",
+    href: "/services/contract-staffing#vop",
+    image: "/brand/OS-1.png",
+    tagline: "Large-scale on-site stakeholder coordination",
+    desc: "Dedicated recruitment teams working directly with client stakeholders to support large-scale hiring operations.",
+    icon: Building2,
+    badge: "On-Premise",
+  },
+  {
+    id: "executive-search",
+    title: "Executive Search",
+    href: "/services/executive-search-rpo#executive-search",
+    image: "/brand/Executive-Search.png",
+    tagline: "CEO, CTO, CIO, VP Engineering, Delivery & Practice Leadership",
+    desc: "Leadership hiring solutions for senior management and executive positions.",
     icon: Search,
     badge: "Leadership",
   },
@@ -38,30 +58,20 @@ export const servicesData = [
     title: "Corporate Training",
     href: "/services/corporate-training",
     image: "/brand/Corporate-Training.png",
-    tagline: "Upskilling and capability building",
-    desc: "Tailored training programmes that bridge skill gaps and build lasting organisational capability.",
+    tagline: "Learning & Development Solutions",
+    desc: "Empowering organizations to build future-ready talent across Technical Training and Professional Development.",
     icon: GraduationCap,
-    badge: "Learning",
-  },
-  {
-    id: "hr-services",
-    title: "HR Services & Advisory",
-    href: "/services/hr-services",
-    image: "/brand/HR.jpg",
-    tagline: "Strategic HR and organisational development",
-    desc: "HR policy design, performance frameworks, leadership coaching, and culture development.",
-    icon: HeartHandshake,
-    badge: "Advisory",
+    badge: "L&D",
   },
   {
     id: "application-development",
-    title: "Application Development",
+    title: "Application Development & Managed Services",
     href: "/services/application-development",
     image: "/brand/App_dev-1.png",
-    tagline: "Software engineering and support",
-    desc: "Full-stack custom development, maintenance, modernisation, and dedicated technical support teams.",
+    tagline: "Accelerating Digital Transformation",
+    desc: "ABIS delivers scalable enterprise, web, mobile, cloud, and managed technology solutions designed to improve performance.",
     icon: Code2,
-    badge: "Engineering",
+    badge: "Technology",
   },
 ];
 
@@ -73,11 +83,10 @@ export default function ServicesGrid() {
         <div className="max-w-2xl mb-14">
           <span className="accent-line" />
           <h2 className="text-3xl sm:text-4xl font-extrabold text-fg tracking-tight mb-4">
-            Specialized Services for{" "}
-            <span className="text-gradient-blue">Enterprise Growth</span>
+            Our <span className="text-gradient-blue">Services</span>
           </h2>
           <p className="text-base text-fg-muted leading-relaxed">
-            Our end-to-end capabilities span the full talent and technology lifecycle, configured for the demands of modern businesses.
+            Recruitment, staffing solutions, corporate learning, and application engineering built around enterprise delivery.
           </p>
         </div>
 
@@ -87,7 +96,6 @@ export default function ServicesGrid() {
             const Icon = svc.icon;
             return (
               <div key={svc.id} className="card flex flex-col overflow-hidden group">
-                {/* Image */}
                 <div className="relative h-44 bg-abis-pale flex items-center justify-center overflow-hidden">
                   <Image
                     src={svc.image}
@@ -101,7 +109,6 @@ export default function ServicesGrid() {
                   </span>
                 </div>
 
-                {/* Content */}
                 <div className="p-6 flex flex-col flex-1 gap-3">
                   <div className="flex items-start gap-3">
                     <div className="p-2 rounded-lg bg-abis-pale group-hover:bg-abis-light transition-colors shrink-0">
@@ -131,7 +138,7 @@ export default function ServicesGrid() {
             href="/services"
             className="inline-flex items-center gap-2 text-sm font-semibold text-abis-blue border-2 border-abis-blue px-6 py-3 rounded-full hover:bg-abis-pale transition-colors"
           >
-            Browse all services <ArrowRight className="w-4 h-4" />
+            Explore All Services <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

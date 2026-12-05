@@ -2,49 +2,42 @@ import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/ServiceDetailTemplate";
 
 export const metadata: Metadata = {
-  title: "Contract Staffing | Akshaya Business IT Solutions",
+  title: "Staff Augmentation & Vendor On-Premise (VOP)",
   description:
-    "Agile contract technical staffing by ABIS. Deploy pre-vetted engineers and specialists rapidly across India and the USA.",
+    "Staff Augmentation (Contract Staffing, Contract-to-Hire, Dedicated Teams, Offshore Staffing, Managed Workforce) and Vendor On-Premise (VOP) by ABIS.",
   robots: { index: false, follow: false },
 };
 
 export default function ContractStaffingPage() {
   return (
     <ServiceDetailTemplate
-      title="Contract Staffing"
-      tagline="Elastic engineering bandwidth, deployed when you need it"
+      title="Staff Augmentation & Vendor On-Premise (VOP)"
+      tagline="Scale teams quickly with highly skilled professionals deployed based on project requirements"
       image="/brand/OS-1.png"
-      imageAlt="Contract Staffing Solutions"
-      intro="Modern technology initiatives demand flexible capacity. When critical release milestones, legacy modernisation projects, or specialised verification cycles require immediate expertise, ABIS provides pre-screened technical specialists on contract — handling recruitment, payroll administration, legal compliance, and ongoing performance governance so your team can stay focused on delivery."
+      imageAlt="Staff Augmentation and Vendor On-Premise"
+      intro="Scale teams quickly with highly skilled professionals deployed based on project requirements. ABIS delivers flexible workforce models — from contract staffing and dedicated teams to Vendor On-Premise (VOP) coordination for large-scale hiring."
       highlights={[
-        "Rapid deployment of domain specialists",
-        "End-to-end payroll and statutory compliance management",
-        "Coverage across India and the USA",
-        "Flexible engagement durations — project-based or ongoing",
-        "IP confidentiality and background verification included",
-        "Single point of accountability for contractor quality",
+        "Contract Staffing",
+        "Contract-to-Hire",
+        "Dedicated Teams",
+        "Offshore Staffing",
+        "Managed Workforce",
+        "Vendor On-Premise (VOP)",
       ]}
       bodyBlocks={[
         {
-          heading: "Demand Specification",
-          text: "We define precise skill requirements, tooling proficiencies, project duration, and target onboarding timelines in a clear SLA before mobilisation begins.",
+          heading: "Staff Augmentation Models",
+          text: "Choose the engagement model that fits your delivery schedule: Contract Staffing, Contract-to-Hire, Dedicated Teams, Offshore Staffing, and Managed Workforce — all backed by compliance-driven processes and fast turnaround times.",
         },
         {
-          heading: "Pre-Vetted Contractor Bench",
-          text: "ABIS maintains an active bench of pre-screened specialists across IT, semiconductor, embedded systems, and BFSI — reducing time-to-deploy significantly compared to open-market sourcing.",
-        },
-        {
-          heading: "Compliance & Payroll Management",
-          text: "We handle all statutory obligations, tax withholding, benefits administration, and invoicing, removing administrative overhead from your internal teams.",
-        },
-        {
-          heading: "Ongoing Performance Governance",
-          text: "Regular check-ins, structured feedback loops, and clear escalation paths ensure contractor performance remains aligned with project expectations throughout the engagement.",
+          heading: "Vendor On-Premise (VOP)",
+          text: "Dedicated recruitment teams working directly with client stakeholders to support large-scale hiring operations and maintain continuous pipeline alignment.",
         },
       ]}
       relatedLinks={[
-        { label: "Permanent Recruitment", href: "/services/permanent-recruitment" },
+        { label: "Direct Hire / Permanent Staffing", href: "/services/permanent-recruitment" },
         { label: "Executive Search & RPO", href: "/services/executive-search-rpo" },
+        { label: "Automotive Solutions", href: "/automotive" },
         { label: "All Services", href: "/services" },
       ]}
     />

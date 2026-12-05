@@ -34,6 +34,6 @@ export const clients: ClientEntry[] = [
   { name: "Eximietas Software", slug: "eximietas-software", logo: "/clients/eximietas-software.webp", url: "https://eximietassoftware.com/" },
   { name: "Blueberry Semiconductor", slug: "blueberry-semiconductor", logo: "/clients/blueberry-semiconductor.svg", url: "https://www.blueberrysemi.com/" },
   { name: "Eidiko System Integrators", slug: "eidiko-system-integrators", logo: "/clients/eidiko-system-integrators.svg", url: "https://eidiko.com/" },
-  { name: "TechLabs", slug: "techlabs" },
+  { name: "Trident Techlabs", slug: "trident-techlabs", logo: "/clients/trident-techlabs.png", url: "https://www.tridenttechlabs.com/" },
   { name: "Zemoso Technologies", slug: "zemoso-technologies", url: "https://www.zemosolabs.com" },
 ];

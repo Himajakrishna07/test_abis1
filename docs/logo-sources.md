@@ -32,5 +32,5 @@ Every logo file in `public/clients/` and every official homepage `url` in `data/
 | 26 | Eximietas Software | https://eximietassoftware.com/ | https://eximietassoftware.com/ | `public/clients/eximietas-software.webp` | confirmed |
 | 27 | Blueberry Semiconductor | https://www.blueberrysemi.com/ (`https://www.blueberrysemi.com/logo.svg`) | https://www.blueberrysemi.com/ | `public/clients/blueberry-semiconductor.svg` | confirmed |
 | 28 | Eidiko System Integrators | https://eidiko.com/ | https://eidiko.com/ | `public/clients/eidiko-system-integrators.svg` | confirmed |
-| 29 | TechLabs | Candidates: https://www.tridenttechlabs.com, https://techlabssemi.com, https://www.marutitech.com, https://techlabsindia.com, https://www.gleecus.com | *(none — unlinked text tile)* | *(none)* | needs logo file from owner |
+| 29 | Trident Techlabs | https://www.tridenttechlabs.com/ (`https://www.tridenttechlabs.com/images/tech-labs-logo.webp`) | https://www.tridenttechlabs.com/ | `public/clients/trident-techlabs.png` | confirmed |
 | 30 | Zemoso Technologies | https://www.zemosolabs.com (DOM only has icon-only `ZemosoLogo.svg` / `zemoso_logo256.png` and white-text `69987de1233f6a9b5940cbd1_logo.svg`) | https://www.zemosolabs.com | *(none — text tile)* | needs logo file from owner |

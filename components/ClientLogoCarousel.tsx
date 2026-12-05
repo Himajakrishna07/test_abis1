@@ -65,12 +65,12 @@ export default function ClientLogoCarousel() {
         </p>
       </div>
 
-      {/* Row 1 */}
+      {/* Row 1 (scrolls left to right) */}
       <div className="relative">
         <div className="motion-reduce:hidden absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-abis-offwhite to-transparent z-10 pointer-events-none" />
         <div className="motion-reduce:hidden absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-abis-offwhite to-transparent z-10 pointer-events-none" />
         <div className="flex overflow-hidden motion-reduce:overflow-visible motion-reduce:max-w-7xl motion-reduce:mx-auto motion-reduce:px-6 py-3 select-none group">
-          <div className="flex shrink-0 items-center gap-5 pr-5 animate-marquee motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
+          <div className="flex shrink-0 items-center gap-5 pr-5 animate-marquee-reverse motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
             {[...row1, ...row1].map((client, idx) => (
               <MarqueeTile
                 key={`r1-${client.slug}-${idx}`}
@@ -82,12 +82,12 @@ export default function ClientLogoCarousel() {
         </div>
       </div>
 
-      {/* Row 2 (reverse direction & reverse order) */}
+      {/* Row 2 (reverse order, scrolls right to left) */}
       <div className="relative mt-4">
         <div className="motion-reduce:hidden absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-abis-offwhite to-transparent z-10 pointer-events-none" />
         <div className="motion-reduce:hidden absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-abis-offwhite to-transparent z-10 pointer-events-none" />
         <div className="flex overflow-hidden motion-reduce:overflow-visible motion-reduce:max-w-7xl motion-reduce:mx-auto motion-reduce:px-6 py-3 select-none group">
-          <div className="flex shrink-0 items-center gap-5 pr-5 animate-marquee-reverse motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
+          <div className="flex shrink-0 items-center gap-5 pr-5 animate-marquee motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
             {[...row2, ...row2].map((client, idx) => (
               <MarqueeTile
                 key={`r2-${client.slug}-${idx}`}

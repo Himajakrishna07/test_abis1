@@ -9,7 +9,7 @@ Every logo file in `public/clients/` and every official homepage `url` in `data/
 | 03 | Bitsilica | https://bitsilica.com/ | https://bitsilica.com/ | `public/clients/bitsilica.png` | confirmed |
 | 04 | Siemens | `public/brand/New_clients_0008_siemens-logo-default.jpg` | https://www.siemens.com/ | `public/clients/siemens.png` | confirmed |
 | 05 | HTC | `public/brand/New_clients_0015_htc-logo_156-px-1.jpg` | https://www.htcinc.com/ | `public/clients/htc.png` | confirmed |
-| 06 | NSE IT | https://www.nseit.com (TLS error / Hostinger HTTP 403 on automated fetch; rebrand candidates: https://www.nusummit.com, https://www.dexitglobal.com) | https://www.nseit.com | *(none — text tile)* | user-confirmed url (automated check failed; logo pending) |
+| 06 | NSE IT | NSEIT split into NuSummit (technology business, candidate `nusummit.com`) and DEXIT Global (exams business, `dexitglobal.com`); owner must confirm which one this client is (`https://www.nseit.com` excluded — TLS failure / Hostinger 403) | *(none — unlinked text tile)* | *(none)* | needs confirmation |
 | 07 | Global Data | https://www.globaldata.com/ | https://www.globaldata.com/ | `public/clients/global-data.png` | confirmed |
 | 08 | ASTEK International | https://astek.net/ (white/icon-only logo files omitted) | https://astek.net/ | *(none)* | confirmed (site confirmed; logo omitted) |
 | 09 | Turing | https://www.turing.com/ (white-only logo SVG omitted) | https://www.turing.com/ | *(none)* | confirmed (site confirmed; logo omitted) |

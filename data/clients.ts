@@ -11,7 +11,7 @@ export const clients: ClientEntry[] = [
   { name: "Bitsilica", slug: "bitsilica", logo: "/clients/bitsilica.png", url: "https://bitsilica.com/" },
   { name: "Siemens", slug: "siemens", logo: "/clients/siemens.png", url: "https://www.siemens.com/" },
   { name: "HTC", slug: "htc", logo: "/clients/htc.png", url: "https://www.htcinc.com/" },
-  { name: "NSE IT", slug: "nse-it", url: "https://www.nseit.com" },
+  { name: "NSE IT", slug: "nse-it" },
   { name: "Global Data", slug: "global-data", logo: "/clients/global-data.png", url: "https://www.globaldata.com/" },
   { name: "ASTEK International", slug: "astek-international", url: "https://astek.net/" },
   { name: "Turing", slug: "turing", url: "https://www.turing.com/" },

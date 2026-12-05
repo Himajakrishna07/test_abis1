@@ -12,7 +12,7 @@ Every logo file in `public/clients/` and every official homepage `url` in `data/
 | 06 | NuSummit (formerly NSEIT) | https://www.nusummit.com/ (`https://www.nusummit.com/wp-content/uploads/2024/10/NuSummit-Logo.png`, 400x400 PNG) | https://www.nusummit.com | `public/clients/nusummit.png` | confirmed |
 | 07 | Global Data | https://www.globaldata.com/ | https://www.globaldata.com/ | `public/clients/global-data.png` | confirmed |
 | 08 | ASTEK International | https://astek.net/blog/ (`https://astek.net/wp-content/uploads//2026/01/Astek-Logo-header-svg.svg`) | https://astek.net/ | `public/clients/astek-international.svg` | confirmed |
-| 09 | Turing | https://www.turing.com (only pure-white `Turing_Logo_Full_White.svg` / `turing_light.svg` present in DOM) | https://www.turing.com | *(none — text tile)* | needs logo file from owner |
+| 09 | Turing | https://www.turing.com/ (`https://turing.cdn.prismic.io/turing/iiiDLzHp8RDqpk5A_turing_light.svg`, white-on-navy pill badge) | https://www.turing.com | `public/clients/turing.svg` | confirmed |
 | 10 | Siemens EDA | `public/brand/New_clients_0012_Mentor_Graphics-Logo.jpg` (checked https://www.siemens.com/en-us/solutions/electronic-design-automation/) | https://www.siemens.com/en-us/solutions/electronic-design-automation/ | `public/clients/siemens-eda.png` | confirmed |
 | 11 | Gspann | https://www.gspann.com/ | https://www.gspann.com/ | `public/clients/gspann.png` | confirmed |
 | 12 | Lancesoft | https://www.lancesoft.com/ (`https://www.lancesoft.com/logofiinal.png`, trimmed & scaled to 720x122 PNG) | https://www.lancesoft.com/ | `public/clients/lancesoft.png` | confirmed |
@@ -20,7 +20,7 @@ Every logo file in `public/clients/` and every official homepage `url` in `data/
 | 14 | Kasadara | https://kasadara.com/ | https://kasadara.com/ | `public/clients/kasadara.png` | confirmed |
 | 15 | Innova Solutions | https://innovasolutions.com/ | https://innovasolutions.com/ | `public/clients/innova-solutions.svg` | confirmed |
 | 16 | Centillion Networks Pvt Ltd | https://www.centillionnetworks.com/ (inline header `<svg>`) | https://www.centillionnetworks.com/ | `public/clients/centillion-networks-pvt-ltd.svg` | confirmed |
-| 17 | Evolutyz IT Services Pvt Ltd | https://www.evolutyz.com (only white-text `evolutyz-logo-white.png` present in DOM) | https://www.evolutyz.com | *(none — text tile)* | needs logo file from owner |
+| 17 | Evolutyz IT Services Pvt Ltd | https://www.evolutyz.com/ (`https://www.evolutyz.com/assets/logos/evolutyz-logo-white.png` scaled to 640x184 WebP, white-on-navy pill badge) | https://www.evolutyz.com | `public/clients/evolutyz-it-services-pvt-ltd.webp` | confirmed |
 | 18 | ACL / WaferSpace | https://www.acldigital.com/industries/semiconductor | https://www.acldigital.com/ | `public/clients/acl-waferspace.webp` | confirmed (WaferSpace integrated into ACL Digital) |
 | 19 | TTEC | https://www.ttec.com/ (`https://www.ttec.com/themes/custom/ttec_bootstrap_barrio/img/logos/ttec-logo.svg` via browser DOM) | https://www.ttec.com | `public/clients/ttec.svg` | confirmed |
 | 20 | Altair | https://www.siemens.com/en-us/company/about/businesses/digital-industries/altair/ | https://www.siemens.com/en-us/company/about/businesses/digital-industries/altair/ | `public/clients/altair.png` | confirmed |

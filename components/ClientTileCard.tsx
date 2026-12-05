@@ -40,18 +40,37 @@ export default function ClientTileCard({
   const inner = (
     <>
       {client.logo ? (
-        <Image
-          src={client.logo}
-          alt={`${client.name} logo`}
-          width={152}
-          height={54}
-          sizes={variant === "marquee" ? "152px" : "(max-width: 640px) 140px, 152px"}
-          className={
-            isLinked
-              ? "max-h-[54px] max-w-[152px] w-auto h-auto object-contain grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100 transition-all duration-200"
-              : "max-h-[54px] max-w-[152px] w-auto h-auto object-contain grayscale opacity-80 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100"
-          }
-        />
+        client.darkLogo ? (
+          <div
+            className={
+              isLinked
+                ? "rounded-xl bg-abis-navy px-4 py-2 flex items-center justify-center grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100 transition-all duration-200"
+                : "rounded-xl bg-abis-navy px-4 py-2 flex items-center justify-center grayscale opacity-80 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100"
+            }
+          >
+            <Image
+              src={client.logo}
+              alt={`${client.name} logo`}
+              width={128}
+              height={40}
+              sizes="128px"
+              className="max-h-[40px] max-w-[128px] w-auto h-auto object-contain"
+            />
+          </div>
+        ) : (
+          <Image
+            src={client.logo}
+            alt={`${client.name} logo`}
+            width={152}
+            height={54}
+            sizes={variant === "marquee" ? "152px" : "(max-width: 640px) 140px, 152px"}
+            className={
+              isLinked
+                ? "max-h-[54px] max-w-[152px] w-auto h-auto object-contain grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100 transition-all duration-200"
+                : "max-h-[54px] max-w-[152px] w-auto h-auto object-contain grayscale opacity-80 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100"
+            }
+          />
+        )
       ) : (
         <span
           className={`text-xs sm:text-sm font-semibold text-abis-navy leading-snug line-clamp-3 transition-colors duration-200 ${

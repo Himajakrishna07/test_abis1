@@ -14,36 +14,60 @@ function MarqueeTile({
   isDuplicate: boolean;
 }) {
   const hiddenClass = isDuplicate ? "motion-reduce:hidden" : "";
+  const isLinked = Boolean(client.url);
 
-  if (client.logo) {
+  const inner = client.logo ? (
+    <Image
+      src={client.logo}
+      alt={`${client.name} logo`}
+      width={120}
+      height={48}
+      className="max-h-10 w-auto object-contain grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 transition-all duration-300"
+    />
+  ) : (
+    <span
+      className={`text-[11px] font-semibold text-abis-navy leading-tight line-clamp-3 transition-colors duration-300 ${
+        isLinked
+          ? "opacity-85 group-hover/tile:opacity-100 group-hover/tile:text-abis-blue group-focus-visible/tile:opacity-100 group-focus-visible/tile:text-abis-blue"
+          : "opacity-85"
+      }`}
+    >
+      {client.name}
+    </span>
+  );
+
+  const baseClass = client.logo
+    ? `group/tile flex shrink-0 items-center justify-center h-16 w-36 px-4 rounded-xl bg-white border border-abis-light shadow-card transition-all ${hiddenClass}`
+    : `group/tile flex shrink-0 items-center justify-center h-16 w-36 px-3 rounded-xl bg-abis-pale border border-abis-light shadow-card text-center transition-all ${hiddenClass}`;
+
+  if (client.url) {
+    const interactiveClass = client.logo
+      ? "hover:shadow-card-hover hover:border-abis-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:border-abis-blue"
+      : "hover:bg-white hover:shadow-card-hover hover:border-abis-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:bg-white focus-visible:border-abis-blue";
+
     return (
-      <div
+      <a
+        href={client.url}
+        target="_blank"
+        rel="noopener noreferrer"
         tabIndex={isDuplicate ? -1 : 0}
         aria-hidden={isDuplicate || undefined}
-        aria-label={isDuplicate ? undefined : client.name}
-        className={`group/tile flex shrink-0 items-center justify-center h-16 w-36 px-4 rounded-xl bg-white border border-abis-light shadow-card hover:shadow-card-hover hover:border-abis-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:border-abis-blue transition-all ${hiddenClass}`}
+        aria-label={
+          isDuplicate ? undefined : `Visit ${client.name} website (opens in a new tab)`
+        }
+        className={`${baseClass} ${interactiveClass}`}
       >
-        <Image
-          src={client.logo}
-          alt={`${client.name} logo`}
-          width={120}
-          height={48}
-          className="max-h-10 w-auto object-contain grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 transition-all duration-300"
-        />
-      </div>
+        {inner}
+      </a>
     );
   }
 
   return (
     <div
-      tabIndex={isDuplicate ? -1 : 0}
       aria-hidden={isDuplicate || undefined}
-      aria-label={isDuplicate ? undefined : client.name}
-      className={`group/tile flex shrink-0 items-center justify-center h-16 w-36 px-3 rounded-xl bg-abis-pale border border-abis-light shadow-card hover:bg-white hover:shadow-card-hover hover:border-abis-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:bg-white focus-visible:border-abis-blue text-center transition-all ${hiddenClass}`}
+      className={baseClass}
     >
-      <span className="text-[11px] font-semibold text-abis-navy opacity-80 group-hover/tile:opacity-100 group-hover/tile:text-abis-blue group-focus-visible/tile:opacity-100 group-focus-visible/tile:text-abis-blue leading-tight line-clamp-3 transition-colors duration-300">
-        {client.name}
-      </span>
+      {inner}
     </div>
   );
 }

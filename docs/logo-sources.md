@@ -9,7 +9,7 @@ Every logo file in `public/clients/` and every official homepage `url` in `data/
 | 03 | Bitsilica | https://bitsilica.com/ | https://bitsilica.com/ | `public/clients/bitsilica.png` | confirmed |
 | 04 | Siemens | `public/brand/New_clients_0008_siemens-logo-default.jpg` | https://www.siemens.com/ | `public/clients/siemens.png` | confirmed |
 | 05 | HTC | `public/brand/New_clients_0015_htc-logo_156-px-1.jpg` | https://www.htcinc.com/ | `public/clients/htc.png` | confirmed |
-| 06 | NSE IT | NSEIT split into NuSummit (technology business, candidate `nusummit.com`) and DEXIT Global (exams business, `dexitglobal.com`); owner must confirm which one this client is (`https://www.nseit.com` excluded — TLS failure / Hostinger 403) | *(none — unlinked text tile)* | *(none)* | needs logo file from owner (and entity confirmation) |
+| 06 | NSE IT | NSEIT split into NuSummit (technology business, candidate `nusummit.com`) and DEXIT Global (exams business, `dexitglobal.com`); owner must confirm which one this client is (legacy domain excluded — TLS failure / Hostinger 403) | *(none — unlinked text tile)* | *(none)* | needs logo file from owner (and entity confirmation) |
 | 07 | Global Data | https://www.globaldata.com/ | https://www.globaldata.com/ | `public/clients/global-data.png` | confirmed |
 | 08 | ASTEK International | https://astek.net/blog/ (`https://astek.net/wp-content/uploads//2026/01/Astek-Logo-header-svg.svg`) | https://astek.net/ | `public/clients/astek-international.svg` | confirmed |
 | 09 | Turing | https://www.turing.com/ (only pure-white `Turing_Logo_Full_White.svg` / `turing_light.svg` present in DOM) | https://www.turing.com/ | *(none — text tile)* | needs logo file from owner |

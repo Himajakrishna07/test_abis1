@@ -1,60 +1,77 @@
-import Image from "next/image";
-import { clients, type ClientEntry } from "@/data/clients";
+"use client";
 
-function GridTile({ client }: { client: ClientEntry }) {
-  const isLinked = Boolean(client.url);
-
-  const content = client.logo ? (
-    <Image
-      src={client.logo}
-      alt={`${client.name} logo`}
-      width={140}
-      height={56}
-      className="max-h-11 w-auto max-w-full object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 transition-all duration-200"
-    />
-  ) : (
-    <span
-      className={`text-xs sm:text-sm font-semibold text-abis-navy leading-snug transition-all duration-200 ${
-        isLinked
-          ? "opacity-85 group-hover:opacity-100 group-hover:text-abis-blue group-focus-visible:opacity-100 group-focus-visible:text-abis-blue"
-          : "opacity-85"
-      }`}
-    >
-      {client.name}
-    </span>
-  );
-
-  const baseClass = client.logo
-    ? "group h-24 px-4 rounded-xl bg-white border border-abis-light shadow-card flex items-center justify-center transition-all duration-200"
-    : "group h-24 px-3 rounded-xl bg-abis-pale border border-abis-light shadow-card flex items-center justify-center text-center transition-all duration-200";
-
-  if (client.url) {
-    const interactiveClass = client.logo
-      ? "hover:shadow-card-hover hover:border-abis-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:ring-offset-2 focus-visible:border-abis-blue"
-      : "hover:bg-white hover:shadow-card-hover hover:border-abis-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:ring-offset-2 focus-visible:bg-white focus-visible:border-abis-blue";
-
-    return (
-      <a
-        href={client.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Visit ${client.name} website (opens in a new tab)`}
-        className={`${baseClass} ${interactiveClass}`}
-      >
-        {content}
-      </a>
-    );
-  }
-
-  return <div className={baseClass}>{content}</div>;
-}
+import { useState } from "react";
+import { Search, X } from "lucide-react";
+import { clients } from "@/data/clients";
+import ClientTileCard from "@/components/ClientTileCard";
 
 export default function ClientTileGrid() {
+  const [query, setQuery] = useState("");
+  const normalized = query.trim().toLowerCase();
+  const filtered = normalized
+    ? clients.filter((client) =>
+        client.name.toLowerCase().includes(normalized)
+      )
+    : clients;
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-      {clients.map((client) => (
-        <GridTile key={client.slug} client={client} />
-      ))}
+    <div className="space-y-6">
+      {/* Name filter bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="relative w-full sm:max-w-sm">
+          <Search
+            className="pointer-events-none w-4 h-4 text-abis-blue absolute left-3.5 top-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter clients by name..."
+            aria-label="Filter clients by name"
+            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white border border-abis-light text-sm text-fg placeholder:text-fg-subtle shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:border-abis-blue transition-colors"
+          />
+          {query.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-fg-subtle hover:text-abis-blue hover:bg-abis-pale focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue transition-colors"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        {normalized && (
+          <p className="text-sm text-fg-muted" aria-live="polite">
+            Showing <span className="font-semibold text-fg">{filtered.length}</span> of{" "}
+            {clients.length} clients
+          </p>
+        )}
+      </div>
+
+      {/* Grid or empty state */}
+      {filtered.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+          {filtered.map((client) => (
+            <ClientTileCard key={client.slug} client={client} variant="grid" />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-card bg-abis-offwhite border border-abis-light p-8 text-center shadow-card">
+          <p className="text-sm sm:text-base font-medium text-fg mb-4">
+            No matches found for &ldquo;{query.trim()}&rdquo;.
+          </p>
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-abis-light text-sm font-semibold text-abis-blue shadow-card hover:bg-abis-blue hover:text-white hover:border-abis-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-abis-blue transition-all duration-200"
+          >
+            Clear search
+          </button>
+        </div>
+      )}
     </div>
   );
 }

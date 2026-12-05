@@ -29,7 +29,7 @@ const servicesList = [
   {
     title: "Staff Augmentation",
     href: "/services/contract-staffing",
-    desc: "Contract staffing, C2H, dedicated teams, and managed workforce models",
+    desc: "Contract staffing, contract-to-hire, dedicated teams, and managed workforce models",
     icon: Briefcase,
   },
   {

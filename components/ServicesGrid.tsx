@@ -18,7 +18,7 @@ export const servicesData = [
     title: "Staff Augmentation",
     href: "/services/contract-staffing",
     image: "/brand/OS-1.png",
-    tagline: "Contract Staffing, C2H, Dedicated Teams & Managed Workforce",
+    tagline: "Contract Staffing, Contract-to-Hire, Dedicated Teams & Managed Workforce",
     desc: "Scale teams quickly with highly skilled professionals deployed based on project requirements.",
     icon: Briefcase,
     badge: "Workforce",

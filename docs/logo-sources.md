@@ -9,7 +9,7 @@ Every logo file in `public/clients/` and every official homepage `url` in `data/
 | 03 | Bitsilica | https://bitsilica.com/ | https://bitsilica.com/ | `public/clients/bitsilica.png` | confirmed |
 | 04 | Siemens | `public/brand/New_clients_0008_siemens-logo-default.jpg` | https://www.siemens.com/ | `public/clients/siemens.png` | confirmed |
 | 05 | HTC | `public/brand/New_clients_0015_htc-logo_156-px-1.jpg` | https://www.htcinc.com/ | `public/clients/htc.png` | confirmed |
-| 06 | NSE IT | Candidates: https://www.nusummit.com, https://www.dexitglobal.com | *(none — text tile)* | *(none)* | needs confirmation |
+| 06 | NSE IT | NSEIT split into NuSummit (technology business, candidate `nusummit.com`) and DEXIT Global (exams business, `dexitglobal.com`); owner must confirm which one this client is (`https://www.nseit.com` excluded — TLS failure / Hostinger 403) | *(none — unlinked text tile)* | *(none)* | needs confirmation |
 | 07 | Global Data | https://www.globaldata.com/ | https://www.globaldata.com/ | `public/clients/global-data.png` | confirmed |
 | 08 | ASTEK International | https://astek.net/ (white/icon-only logo files omitted) | https://astek.net/ | *(none)* | confirmed (site confirmed; logo omitted) |
 | 09 | Turing | https://www.turing.com/ (white-only logo SVG omitted) | https://www.turing.com/ | *(none)* | confirmed (site confirmed; logo omitted) |
@@ -22,9 +22,9 @@ Every logo file in `public/clients/` and every official homepage `url` in `data/
 | 16 | Centillion Networks Pvt Ltd | https://www.centillionnetworks.com/ (no static logo asset) | https://www.centillionnetworks.com/ | *(none)* | confirmed (site confirmed; logo omitted) |
 | 17 | Evolutyz IT Services Pvt Ltd | https://www.evolutyz.com/ (SPA without static logo) | https://www.evolutyz.com/ | *(none)* | confirmed (site confirmed; logo omitted) |
 | 18 | ACL / WaferSpace | https://www.acldigital.com/industries/semiconductor | https://www.acldigital.com/ | `public/clients/acl-waferspace.webp` | confirmed (WaferSpace integrated into ACL Digital) |
-| 19 | TTEC | Candidate: https://www.ttec.com/ (HTTP 403 automated block) | *(none — text tile)* | *(none)* | needs confirmation |
+| 19 | TTEC | https://www.ttec.com (HTTP 403 Cloudflare challenge to automated fetch) | https://www.ttec.com | *(none — text tile)* | user-confirmed url (Cloudflare challenge; logo pending) |
 | 20 | Altair | https://www.siemens.com/en-us/company/about/businesses/digital-industries/altair/ | https://www.siemens.com/en-us/company/about/businesses/digital-industries/altair/ | `public/clients/altair.png` | confirmed |
-| 21 | Innominds | Candidate: https://www.innominds.com/ (fetch failed) | *(none — text tile)* | *(none)* | needs confirmation |
+| 21 | Innominds | https://www.innominds.com (`301` -> `https://innominds.com/`, HTTP `200 OK`) | https://www.innominds.com | *(none — text tile)* | confirmed (logo pending) |
 | 22 | Cadence | https://www.cadence.com/en_US/home/company/newsroom.html | https://www.cadence.com/en_US/home.html | `public/clients/cadence.png` | confirmed |
 | 23 | Thundersoft India Pvt Ltd | https://en.thundersoft.com/ | https://en.thundersoft.com/ | `public/clients/thundersoft-india-pvt-ltd.png` | confirmed |
 | 24 | Rimini Street | https://www.riministreet.com/ | https://www.riministreet.com/ | `public/clients/rimini-street.svg` | confirmed |

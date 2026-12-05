@@ -53,7 +53,7 @@ export default function ClientTileGrid() {
 
       {/* Grid or empty state */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
           {filtered.map((client) => (
             <ClientTileCard key={client.slug} client={client} variant="grid" />
           ))}

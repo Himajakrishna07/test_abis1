@@ -42,7 +42,7 @@ export default function JobDetailPage({ params }: { params: { id: string } }) {
   }
 
   const mailtoSubject = encodeURIComponent(`Application: ${job.title} (${job.id})`);
-  const applyHref = `mailto:hr@akshayaitsolutions.com?subject=${mailtoSubject}`;
+  const applyHref = `mailto:career@akshayaitsolutions.com?subject=${mailtoSubject}`;
 
   return (
     <>
@@ -165,7 +165,7 @@ export default function JobDetailPage({ params }: { params: { id: string } }) {
                 </a>
 
                 <p className="text-xs text-fg-subtle text-center">
-                  Opens your email client to hr@akshayaitsolutions.com
+                  Opens your email client to career@akshayaitsolutions.com
                 </p>
               </div>
             </aside>
@@ -175,7 +175,7 @@ export default function JobDetailPage({ params }: { params: { id: string } }) {
 
       <CtaBanner
         title="Explore More Opportunities"
-        subtitle="See all active roles or share your profile with hr@akshayaitsolutions.com."
+        subtitle="See all active roles or share your profile with career@akshayaitsolutions.com."
         primaryButtonText="Back to Careers"
         primaryButtonHref="/careers"
         secondaryButtonText="Contact Us"

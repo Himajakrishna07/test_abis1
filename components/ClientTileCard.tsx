@@ -34,7 +34,7 @@ export default function ClientTileCard({
     .join(" ");
 
   const interactiveClass = isLinked
-    ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-card-hover hover:border-abis-blue focus-visible:outline-none focus-visible:-translate-y-0.5 focus-visible:shadow-card-hover focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:ring-offset-2 focus-visible:border-abis-blue"
+    ? "cursor-pointer hover:-translate-y-1 hover:shadow-card-hover hover:border-abis-blue hover:bg-abis-offwhite focus-visible:outline-none focus-visible:-translate-y-1 focus-visible:shadow-card-hover focus-visible:border-abis-blue focus-visible:bg-abis-offwhite focus-visible:ring-2 focus-visible:ring-abis-blue focus-visible:ring-offset-2"
     : "cursor-default";
 
   const inner = (
@@ -56,7 +56,7 @@ export default function ClientTileCard({
         <span
           className={`text-xs sm:text-sm font-semibold text-abis-navy leading-snug line-clamp-3 transition-colors duration-200 ${
             isLinked
-              ? "group-hover/tile:text-abis-blue group-focus-visible/tile:text-abis-blue"
+              ? "group-hover/tile:text-abis-blue group-hover/tile:underline group-focus-visible/tile:text-abis-blue group-focus-visible/tile:underline underline-offset-4"
               : ""
           }`}
         >
@@ -67,7 +67,7 @@ export default function ClientTileCard({
       {isLinked && (
         <ArrowUpRight
           aria-hidden="true"
-          className="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 text-abis-blue opacity-0 group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100 [@media(hover:none)]:opacity-70 transition-opacity duration-200"
+          className="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 text-abis-blue opacity-40 group-hover/tile:opacity-100 group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5 group-focus-visible/tile:opacity-100 [@media(hover:none)]:opacity-70 transition-all duration-200"
         />
       )}
     </>

@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { z } from "zod";
-import { Mail, Phone, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Mail, AlertCircle, CheckCircle2 } from "lucide-react";
 
 const schema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
-  phone: z.string().min(7, "Please enter a valid phone number"),
+  phone: z.string().optional(),
   companyName: z.string().min(2, "Company name is required"),
   service: z.string().min(1, "Please select a service"),
   enquiryType: z.enum(["business", "partner", "general"]).default("business"),
@@ -20,7 +20,7 @@ type FieldError = Partial<Record<keyof FormData, string>>;
 export default function ContactForm() {
   const [form, setForm] = useState<Partial<FormData>>({});
   const [errors, setErrors] = useState<FieldError>({});
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "validated" | "error">("idle");
   const [refId, setRefId] = useState("");
 
   const set = (k: keyof FormData, v: string) => setForm((f) => ({ ...f, [k]: v }));
@@ -47,7 +47,7 @@ export default function ContactForm() {
       });
       const json = await res.json();
       if (json.success) {
-        setStatus("success");
+        setStatus("validated");
         setRefId(json.data?.referenceId ?? "");
       } else {
         setStatus("error");
@@ -64,15 +64,18 @@ export default function ContactForm() {
         : "border-abis-light focus:border-abis-blue focus:shadow-[0_0_0_3px_rgba(20,86,200,0.12)]"
     }`;
 
-  if (status === "success") {
+  if (status === "validated") {
     return (
       <div className="card p-10 text-center space-y-4">
         <CheckCircle2 className="w-12 h-12 text-abis-blue mx-auto" />
-        <h3 className="text-xl font-bold text-fg">Enquiry Received</h3>
-        <p className="text-sm text-fg-muted max-w-sm mx-auto">
-          Thank you for reaching out. A member of our team will respond within one business day.
+        <h3 className="text-xl font-bold text-fg">Input Validated (Not Yet Connected)</h3>
+        <p className="text-sm text-fg-muted max-w-md mx-auto">
+          This contact form is not yet connected to email delivery, so your message has not been sent. Please email your enquiry directly to{" "}
+          <a href="mailto:hr@akshayaitsolutions.com" className="text-abis-blue underline font-semibold">
+            hr@akshayaitsolutions.com
+          </a>.
         </p>
-        {refId && <p className="text-xs text-fg-subtle font-mono">Reference: {refId}</p>}
+        {refId && <p className="text-xs text-fg-subtle font-mono">Validation Ref: {refId}</p>}
       </div>
     );
   }
@@ -81,11 +84,12 @@ export default function ContactForm() {
     <>
       {/* API not yet connected notice */}
       <div className="mb-6 flex items-start gap-3 p-4 rounded-xl bg-abis-pale border border-abis-light text-sm text-fg-muted">
-        <AlertCircle className="w-4 h-4 text-abis-blue shrink-0 mt-0.5" />
+        <AlertCircle className="w-4 h-4 text-abis-blue shrink-0 mt-0.5" aria-hidden="true" />
         <span>
-          <strong className="text-fg">Email delivery not yet configured.</strong> Your submission will be logged but no email will be sent automatically. For immediate assistance, contact us at{" "}
-          <a href="mailto:hr@akshayaitsolutions.com" className="text-abis-blue underline">hr@akshayaitsolutions.com</a>{" "}
-          or call <a href="tel:04048546345" className="text-abis-blue underline">040-48546345</a>.
+          <strong className="text-fg">Contact form not yet connected.</strong> This form validates your input only and does not deliver email automatically. Please email us directly at{" "}
+          <a href="mailto:hr@akshayaitsolutions.com" className="text-abis-blue underline font-semibold">
+            hr@akshayaitsolutions.com
+          </a>.
         </span>
       </div>
 
@@ -105,9 +109,8 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label className="block text-sm font-medium text-fg mb-1.5" htmlFor="phone">Phone Number *</label>
-            <input id="phone" type="tel" className={inputClass("phone")} placeholder="+91 or international" value={form.phone ?? ""} onChange={(e) => set("phone", e.target.value)} />
-            {errors.phone && <p className="mt-1 text-xs text-danger">{errors.phone}</p>}
+            <label className="block text-sm font-medium text-fg mb-1.5" htmlFor="contact-ref">Contact Number (optional)</label>
+            <input id="contact-ref" type="text" className={inputClass("phone")} placeholder="Optional contact number" value={form.phone ?? ""} onChange={(e) => set("phone", e.target.value)} />
           </div>
           <div>
             <label className="block text-sm font-medium text-fg mb-1.5" htmlFor="companyName">Company Name *</label>
@@ -120,13 +123,14 @@ export default function ContactForm() {
           <label className="block text-sm font-medium text-fg mb-1.5" htmlFor="service">Service of Interest *</label>
           <select id="service" className={inputClass("service")} value={form.service ?? ""} onChange={(e) => set("service", e.target.value)}>
             <option value="">Select a service</option>
-            <option value="permanent-recruitment">Permanent Recruitment</option>
-            <option value="contract-staffing">Contract Staffing</option>
-            <option value="executive-search-rpo">Executive Search & RPO</option>
+            <option value="permanent-staffing">Direct Hire / Permanent Staffing</option>
+            <option value="staff-augmentation">Staff Augmentation &amp; VOP</option>
+            <option value="rpo-executive-search">Executive Search &amp; RPO</option>
+            <option value="semiconductor">Akshaya Semiconductor Services</option>
+            <option value="automotive">Automotive &amp; Mobility Solutions</option>
             <option value="corporate-training">Corporate Training</option>
-            <option value="hr-services">HR Services & Advisory</option>
-            <option value="application-development">Application Development</option>
-            <option value="other">Other / Not Sure</option>
+            <option value="application-development">Application Development &amp; Managed Services</option>
+            <option value="other">Other</option>
           </select>
           {errors.service && <p className="mt-1 text-xs text-danger">{errors.service}</p>}
         </div>
@@ -166,17 +170,29 @@ export default function ContactForm() {
         {status === "error" && (
           <div className="flex items-center gap-2 text-sm text-danger p-3 rounded-xl bg-red-50 border border-red-200">
             <AlertCircle className="w-4 h-4 shrink-0" />
-            Submission failed. Please try again or email us directly.
+            Validation failed. Please check your inputs or email{" "}
+            <a href="mailto:hr@akshayaitsolutions.com" className="underline font-semibold">
+              hr@akshayaitsolutions.com
+            </a>.
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="w-full py-3.5 rounded-full text-sm font-semibold text-white bg-abis-blue hover:bg-abis-deep disabled:opacity-60 transition-colors shadow-btn hover:shadow-btn-hover active:scale-95"
-        >
-          {status === "loading" ? "Sending…" : "Send Enquiry"}
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <button
+            type="submit"
+            disabled={status === "loading"}
+            className="flex-1 py-3.5 px-6 rounded-full text-sm font-semibold text-white bg-abis-blue hover:bg-abis-deep disabled:opacity-60 transition-colors shadow-btn hover:shadow-btn-hover active:scale-95"
+          >
+            {status === "loading" ? "Validating..." : "Validate Enquiry"}
+          </button>
+          <a
+            href="mailto:hr@akshayaitsolutions.com?subject=ABIS%20Website%20Enquiry"
+            className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full text-sm font-semibold text-abis-blue bg-white border border-abis-light hover:bg-abis-pale transition-colors"
+          >
+            <Mail className="w-4 h-4" />
+            Email HR Directly
+          </a>
+        </div>
       </form>
     </>
   );

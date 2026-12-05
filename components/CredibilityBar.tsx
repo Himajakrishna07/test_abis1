@@ -3,23 +3,23 @@ import { Award, Globe, Building2, Layers } from "lucide-react";
 const items = [
   {
     icon: Award,
-    title: "20+ Years of Industry Experience",
-    desc: "Over two decades of solving complex recruitment and workforce challenges across global markets.",
+    title: "Industry-Specific Recruitment Expertise",
+    desc: "Dedicated recruitment teams across IT, Semiconductor, Automotive, and enterprise sectors.",
   },
   {
     icon: Globe,
-    title: "Presence Across India & USA",
-    desc: "Offices in Hyderabad, Bengaluru, and New Jersey for seamless cross-border delivery.",
+    title: "Hyderabad • Bengaluru • USA",
+    desc: "Multi-location talent and technology delivery across India and the USA.",
   },
   {
     icon: Building2,
-    title: "Trusted Business Partnerships",
-    desc: "Long-standing relationships with Fortune 500 enterprises, global MNCs, and technology leaders.",
+    title: "Trusted by Leading Enterprises",
+    desc: "Supporting Fortune 500 enterprises, Global Capability Centres (GCCs), and OEMs.",
   },
   {
     icon: Layers,
-    title: "End-to-End Solutions",
-    desc: "Integrated suite spanning permanent staffing, RPO, executive search, corporate training, and application support.",
+    title: "Chip-to-Cloud Solutions",
+    desc: "Permanent staffing, staff augmentation, RPO, VOP, executive search, training, and application delivery.",
   },
 ];
 

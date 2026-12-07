@@ -41,7 +41,7 @@ export const clients: ClientEntry[] = [
   { name: "Lancesoft", slug: "lancesoft", logo: "/clients/lancesoft.png", url: "https://www.lancesoft.com/" },
   { name: "Gauri Technologies", slug: "gauri-technologies", logo: "/clients/gauri-technologies.svg", url: "https://www.gauri.com/" },
   { name: "Turbo Tech", slug: "turbo-tech", logo: "/clients/turbo-tech.svg", url: "https://turbotechs.in/" },
-  { name: "Amla Commerce", slug: "amla-commerce", logo: "/clients/amla-commerce.svg", url: "https://www.amla.io/" },
+  { name: "Amla Commerce", slug: "amla-commerce", logo: "/clients/amla-commerce.svg", darkLogo: true, url: "https://www.amla.io/" },
   { name: "Infospoke", slug: "infospoke", logo: "/clients/infospoke.svg", url: "https://infospoke.in/" },
   { name: "Allteam Capital", slug: "allteam-capital", logo: "/clients/allteam-capital.png", darkLogo: true, url: "https://allteamcapital.com/" },
   { name: "Syslatech", slug: "syslatech", logo: "/clients/syslatech.webp", url: "https://syslatech.com/" },

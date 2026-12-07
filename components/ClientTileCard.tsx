@@ -54,6 +54,7 @@ export default function ClientTileCard({
               width={128}
               height={40}
               sizes="128px"
+              loading={variant === "marquee" ? "eager" : undefined}
               className="max-h-[40px] max-w-[128px] w-auto h-auto object-contain"
             />
           </div>
@@ -64,6 +65,7 @@ export default function ClientTileCard({
             width={152}
             height={54}
             sizes={variant === "marquee" ? "152px" : "(max-width: 640px) 140px, 152px"}
+            loading={variant === "marquee" ? "eager" : undefined}
             className={
               isLinked
                 ? "max-h-[54px] max-w-[152px] w-auto h-auto object-contain grayscale opacity-80 group-hover/tile:grayscale-0 group-hover/tile:opacity-100 group-focus-visible/tile:grayscale-0 group-focus-visible/tile:opacity-100 [@media(hover:none)]:grayscale-0 [@media(hover:none)]:opacity-100 transition-all duration-200"

@@ -3,8 +3,9 @@ import { ShieldCheck, Info, ArrowRight } from "lucide-react";
 import { clients } from "@/data/clients";
 import ClientTileCard from "@/components/ClientTileCard";
 
-const row1 = clients.slice(0, 15);
-const row2 = [...clients.slice(15)].reverse();
+const midpoint = Math.ceil(clients.length / 2);
+const row1 = clients.slice(0, midpoint);
+const row2 = [...clients.slice(midpoint)].reverse();
 
 export default function ClientLogoCarousel() {
   return (
@@ -43,7 +44,10 @@ export default function ClientLogoCarousel() {
           className="motion-reduce:hidden absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-abis-offwhite to-transparent z-10 pointer-events-none"
         />
         <div className="flex overflow-hidden motion-reduce:overflow-visible motion-reduce:max-w-7xl motion-reduce:mx-auto motion-reduce:px-6 py-4 select-none group">
-          <div className="flex shrink-0 items-center gap-5 pr-5 animate-marquee-reverse motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:gap-4 motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
+          <div
+            style={{ animationDuration: "85s" }}
+            className="flex shrink-0 items-center gap-5 pr-5 animate-marquee-reverse motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:gap-4 motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
+          >
             {[...row1, ...row1].map((client, idx) => (
               <ClientTileCard
                 key={`r1-${client.slug}-${idx}`}
@@ -67,7 +71,10 @@ export default function ClientLogoCarousel() {
           className="motion-reduce:hidden absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-abis-offwhite to-transparent z-10 pointer-events-none"
         />
         <div className="flex overflow-hidden motion-reduce:overflow-visible motion-reduce:max-w-7xl motion-reduce:mx-auto motion-reduce:px-6 py-4 select-none group">
-          <div className="flex shrink-0 items-center gap-5 pr-5 animate-marquee motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:gap-4 motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
+          <div
+            style={{ animationDuration: "85s" }}
+            className="flex shrink-0 items-center gap-5 pr-5 animate-marquee motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:shrink motion-reduce:gap-4 motion-reduce:pr-0 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
+          >
             {[...row2, ...row2].map((client, idx) => (
               <ClientTileCard
                 key={`r2-${client.slug}-${idx}`}

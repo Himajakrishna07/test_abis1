@@ -33,7 +33,7 @@ export default function HomePage() {
       {/* 10. Contact CTA */}
       <CtaBanner
         title="Let's Build the Future Together"
-        subtitle="Partner with Akshaya Business IT Solutions (ABIS) for permanent staffing, staff augmentation, semiconductor engineering, automotive solutions, and technology delivery."
+        subtitle="Connect with ABIS to discuss your talent acquisition, workforce, engineering and technology requirements."
         primaryButtonText="Contact Us"
         primaryButtonHref="/contact"
         secondaryButtonText="Explore Services"

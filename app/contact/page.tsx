@@ -3,12 +3,12 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import PageHeader from "@/components/PageHeader";
 import CtaBanner from "@/components/CtaBanner";
-import { Mail, MapPin, Globe2, ArrowRight } from "lucide-react";
+import { Mail, MapPin, Phone, Globe2, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Let's Build the Future Together — Contact Akshaya Business IT Solutions (ABIS) across Hyderabad, Bengaluru, and USA at hr@akshayaitsolutions.com.",
+    "Let's Build the Future Together — Connect with Akshaya Business IT Solutions (ABIS) at +91 99633 20552 or hr@akshayaitsolutions.com across Hyderabad, Bengaluru, and USA.",
   robots: { index: false, follow: false },
 };
 
@@ -17,7 +17,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="Contact Us"
-        subtitle="Let's Build the Future Together"
+        subtitle="Let's Build the Future Together — Connect with ABIS to discuss your talent acquisition, workforce, engineering and technology requirements."
         breadcrumbs={[{ label: "Contact Us" }]}
       />
 
@@ -35,6 +35,23 @@ export default function ContactPage() {
               <div className="card p-6 card-top-accent space-y-4">
                 <h3 className="font-bold text-fg">Akshaya Business IT Solutions (ABIS)</h3>
                 <div className="space-y-3.5 text-sm text-fg-muted">
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-abis-pale shrink-0 mt-0.5">
+                      <Phone className="w-4 h-4 text-abis-blue" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-fg-subtle">
+                        Phone
+                      </span>
+                      <a
+                        href="tel:+919963320552"
+                        className="font-medium text-fg hover:text-abis-blue focus-visible:outline-none focus-visible:underline transition-colors"
+                      >
+                        +91 99633 20552
+                      </a>
+                    </div>
+                  </div>
+
                   <div className="flex items-start gap-3">
                     <div className="p-2 rounded-lg bg-abis-pale shrink-0 mt-0.5">
                       <Mail className="w-4 h-4 text-abis-blue" aria-hidden="true" />
@@ -95,31 +112,24 @@ export default function ContactPage() {
                     </div>
                     <span>www.akshayaitsolutions.com</span>
                   </div>
-
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-abis-pale shrink-0">
-                      <MapPin className="w-4 h-4 text-abis-blue" aria-hidden="true" />
-                    </div>
-                    <span>Hyderabad &bull; Bengaluru &bull; USA</span>
-                  </div>
                 </div>
               </div>
 
               {/* Locations */}
               <div className="card p-6 space-y-4">
-                <h3 className="font-bold text-fg">Corporate Office &amp; Locations</h3>
+                <h3 className="font-bold text-fg">Corporate Office &amp; Presence</h3>
                 <ul className="space-y-3 text-sm text-fg-muted">
                   <li className="flex items-center gap-2.5">
                     <MapPin className="w-4 h-4 text-abis-blue shrink-0" aria-hidden="true" />
-                    <span><strong className="text-fg">Hyderabad</strong></span>
+                    <span><strong className="text-fg">Corporate Office:</strong> Hyderabad, India</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <MapPin className="w-4 h-4 text-abis-blue shrink-0" aria-hidden="true" />
-                    <span><strong className="text-fg">Bengaluru</strong></span>
+                    <span><strong className="text-fg">Our Presence:</strong> Bengaluru, India</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Globe2 className="w-4 h-4 text-abis-blue shrink-0" aria-hidden="true" />
-                    <span><strong className="text-fg">USA</strong></span>
+                    <span><strong className="text-fg">Global Presence:</strong> USA</span>
                   </li>
                 </ul>
               </div>
@@ -134,9 +144,10 @@ export default function ContactPage() {
           <div className="flex flex-wrap gap-3">
             {[
               { label: "Our Services", href: "/services" },
-              { label: "Semiconductor Services", href: "/semiconductor" },
-              { label: "Automotive Solutions", href: "/automotive" },
-              { label: "Industries We Serve", href: "/industries" },
+              { label: "IT & Digital Technology", href: "/it-digital-technology" },
+              { label: "Akshaya Semiconductor Tech", href: "/semiconductor" },
+              { label: "Automotive & Mobility Solutions", href: "/automotive" },
+              { label: "AI, Data & Intelligent Technology", href: "/ai-data-technology" },
               { label: "Careers & Open Roles", href: "/careers" },
             ].map((link) => (
               <Link
@@ -154,10 +165,10 @@ export default function ContactPage() {
 
       <CtaBanner
         title="Build Your Future With ABIS"
-        subtitle="Looking for career opportunities? Visit our Careers page or email your profile to career@akshayaitsolutions.com."
+        subtitle="Explore opportunities with ABIS. Share your profile with our recruitment team at career@akshayaitsolutions.com."
         primaryButtonText="Explore Careers"
         primaryButtonHref="/careers"
-        secondaryButtonText="Who We Are"
+        secondaryButtonText="About ABIS"
         secondaryButtonHref="/who-we-are"
       />
     </>

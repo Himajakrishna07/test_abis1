@@ -2,15 +2,18 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const expertiseList = [
-  { title: "Permanent Staffing", href: "/services/permanent-recruitment" },
-  { title: "Staff Augmentation", href: "/services/contract-staffing" },
-  { title: "Recruitment Process Outsourcing (RPO)", href: "/services/executive-search-rpo#rpo" },
-  { title: "Vendor On-Premise (VOP)", href: "/services/contract-staffing#vop" },
-  { title: "Executive Search", href: "/services/executive-search-rpo#executive-search" },
-  { title: "Semiconductor Engineering Services", href: "/semiconductor" },
-  { title: "Automotive Engineering Solutions", href: "/automotive" },
-  { title: "Corporate Training", href: "/services/corporate-training" },
+  { title: "Permanent Recruitment & Executive Search", href: "/services/permanent-recruitment" },
+  { title: "Contract Staffing & Workforce Solutions", href: "/services/contract-staffing" },
+  { title: "Recruitment Process Outsourcing (RPO)", href: "/services/executive-search-rpo" },
+  { title: "IT & Digital Technology", href: "/it-digital-technology" },
+  { title: "IMS & Networking / Infrastructure Management", href: "/it-digital-technology#ims-networking" },
+  { title: "Akshaya SemiCon Tech (Semiconductor & Embedded)", href: "/semiconductor" },
+  { title: "Automotive & Mobility Solutions", href: "/automotive" },
+  { title: "AI, Data & Intelligent Technology", href: "/ai-data-technology" },
+  { title: "Model N Consulting & Managed Services", href: "/model-n" },
   { title: "Application Development & Managed Services", href: "/services/application-development" },
+  { title: "Corporate Training & Skill Development", href: "/services/corporate-training" },
+  { title: "Industries We Serve", href: "/industries" },
 ];
 
 export default function ExpertiseGrid() {
@@ -20,10 +23,10 @@ export default function ExpertiseGrid() {
         <div className="max-w-2xl mb-10">
           <span className="accent-line" />
           <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight mb-3">
-            Our Expertise
+            Practices &amp; Solutions
           </h2>
           <p className="text-base text-fg-muted leading-relaxed">
-            End-to-end talent, engineering, and technology capabilities across nine practice areas.
+            Integrated workforce, specialized engineering, and technology solutions spanning every core practice at ABIS.
           </p>
         </div>
 

@@ -123,12 +123,15 @@ export default function ContactForm() {
           <label className="block text-sm font-medium text-fg mb-1.5" htmlFor="service">Service of Interest *</label>
           <select id="service" className={inputClass("service")} value={form.service ?? ""} onChange={(e) => set("service", e.target.value)}>
             <option value="">Select a service</option>
-            <option value="permanent-staffing">Direct Hire / Permanent Staffing</option>
-            <option value="staff-augmentation">Staff Augmentation &amp; VOP</option>
-            <option value="rpo-executive-search">Executive Search &amp; RPO</option>
-            <option value="semiconductor">Akshaya Semiconductor Services</option>
+            <option value="permanent-staffing">Permanent Recruitment &amp; Executive Search</option>
+            <option value="staff-augmentation">Contract Staffing &amp; Workforce Solutions (incl. VOP)</option>
+            <option value="rpo-executive-search">RPO &amp; Managed Hiring</option>
+            <option value="it-digital-technology">IT &amp; Digital | IMS &amp; Networking</option>
+            <option value="semiconductor">Akshaya Semiconductor Tech</option>
             <option value="automotive">Automotive &amp; Mobility Solutions</option>
-            <option value="corporate-training">Corporate Training</option>
+            <option value="ai-data-technology">AI, Data &amp; Intelligent Technology</option>
+            <option value="model-n">Model N Consulting &amp; Managed Services</option>
+            <option value="corporate-training">Corporate Training &amp; Skill Development</option>
             <option value="application-development">Application Development &amp; Managed Services</option>
             <option value="other">Other</option>
           </select>

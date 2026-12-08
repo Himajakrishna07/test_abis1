@@ -5,9 +5,9 @@ import CtaBanner from "@/components/CtaBanner";
 import { CheckCircle2, Cpu, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Akshaya Semiconductor Services",
+  title: "Akshaya Semiconductor Tech",
   description:
-    "Chip to Cloud - End-to-End Silicon Engineering. Silicon Design, Verification, Physical Design, DFT, Analog & Mixed Signal, Embedded & Firmware, Edge & IoT, and Cloud Platforms.",
+    "Chip to Cloud – End-to-End Silicon Engineering. Silicon Design, Verification, Physical Design, DFT, Analog & Mixed-Signal, Embedded Systems & Firmware, and Edge, IoT & Connected Platforms.",
   robots: { index: false, follow: false },
 };
 
@@ -15,7 +15,6 @@ const capabilities = [
   {
     title: "Silicon Design Services",
     items: [
-      "Front-End Design",
       "SoC Architecture",
       "ASIC Design",
       "RTL Development",
@@ -39,8 +38,7 @@ const capabilities = [
     title: "Physical Design",
     items: [
       "Floor Planning",
-      "Physical Design",
-      "Place & Route",
+      "Place and Route",
       "Clock Tree Synthesis",
       "Timing Closure",
       "Sign-Off Verification",
@@ -56,7 +54,7 @@ const capabilities = [
     ],
   },
   {
-    title: "Analog & Mixed Signal Engineering",
+    title: "Analog & Mixed-Signal Engineering",
     items: [
       "Analog Design",
       "Custom Layout Design",
@@ -70,8 +68,7 @@ const capabilities = [
     title: "Embedded Systems & Firmware",
     items: [
       "Embedded Software Engineering",
-      "Embedded C",
-      "Embedded C++",
+      "Embedded C and C++",
       "Linux Device Drivers",
       "BSP Development",
       "RTOS Development",
@@ -80,22 +77,15 @@ const capabilities = [
     ],
   },
   {
-    title: "Edge & IoT Solutions",
+    title: "Edge, IoT & Connected Platforms",
     items: [
-      "Connected Devices",
+      "Connected Devices and Smart Devices",
       "Edge Computing",
       "Industrial IoT",
-      "Smart Devices",
       "Device Security",
-    ],
-  },
-  {
-    title: "Cloud & Connected Platforms",
-    items: [
       "Azure Cloud Integration",
       "AWS IoT",
-      "Device Connectivity",
-      "Telemetry Solutions",
+      "Device Connectivity and Telemetry",
       "Digital Twin Integration",
       "Data Analytics Platforms",
     ],
@@ -103,23 +93,20 @@ const capabilities = [
 ];
 
 const whySemicon = [
-  "Chip-to-Cloud Expertise",
-  "Silicon Lifecycle Support",
-  "Specialized Semiconductor Recruiters",
-  "Engineering Delivery Capability",
-  "Flexible Staffing Models",
-  "Accelerated Time-to-Market",
-  "Access to Niche Engineering Talent",
-  "Support for GCCs and Semiconductor Leaders",
+  "Support across multiple stages of the silicon lifecycle",
+  "Specialized semiconductor and embedded talent access",
+  "Flexible staffing and workforce engagement models",
+  "Support for product engineering organizations and GCCs",
+  "Focus on quality, coordination and delivery responsiveness",
 ];
 
 export default function SemiconductorPage() {
   return (
     <>
       <PageHeader
-        title="Akshaya Semiconductor Services"
-        subtitle="Chip to Cloud - End-to-End Silicon Engineering. One Partner. Full Stack Engineering."
-        breadcrumbs={[{ label: "Semiconductor Services" }]}
+        title="Akshaya Semiconductor Tech"
+        subtitle="Chip to Cloud – End-to-End Silicon Engineering. One Partner. Full-Stack Engineering."
+        breadcrumbs={[{ label: "Technology Practices" }, { label: "Akshaya Semiconductor Tech" }]}
       />
 
       {/* Intro */}
@@ -128,10 +115,7 @@ export default function SemiconductorPage() {
           <div className="max-w-3xl space-y-4">
             <span className="accent-line" />
             <p className="text-base sm:text-lg text-fg-muted leading-relaxed">
-              Akshaya Semiconductor Services delivers comprehensive semiconductor engineering and talent solutions spanning the entire silicon design lifecycle.
-            </p>
-            <p className="text-base text-fg-muted leading-relaxed">
-              Our Semiconductor Practice supports organizations from concept to commercialization by providing highly specialized engineering expertise across design, verification, implementation, embedded systems, firmware, and cloud-connected platforms.
+              Akshaya Semiconductor Services supports semiconductor and product engineering organizations across silicon design, verification, implementation, embedded systems, firmware and connected platforms. The practice is positioned to support specialized engineering requirements across the silicon development lifecycle.
             </p>
           </div>
         </div>
@@ -175,7 +159,7 @@ export default function SemiconductorPage() {
               Why Akshaya Semiconductor Services?
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {whySemicon.map((item) => (
               <div key={item} className="card p-5 flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-abis-blue shrink-0 mt-0.5" />
@@ -189,14 +173,15 @@ export default function SemiconductorPage() {
       {/* Related links */}
       <section className="section-bg-pale py-12 border-b border-abis-light">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-lg font-bold text-fg mb-4">Related Services &amp; Industries</h2>
+          <h2 className="text-lg font-bold text-fg mb-4">Related Services &amp; Practices</h2>
           <div className="flex flex-wrap gap-3">
             {[
               { label: "Automotive & Mobility Solutions", href: "/automotive" },
-              { label: "Direct Hire / Permanent Staffing", href: "/services/permanent-recruitment" },
-              { label: "Staff Augmentation & VOP", href: "/services/contract-staffing" },
+              { label: "IT & Digital Technology", href: "/it-digital-technology" },
+              { label: "AI, Data & Intelligent Technology", href: "/ai-data-technology" },
+              { label: "Permanent Recruitment & Executive Search", href: "/services/permanent-recruitment" },
+              { label: "Contract Staffing & Workforce Solutions", href: "/services/contract-staffing" },
               { label: "Industries We Serve", href: "/industries" },
-              { label: "Explore Open Roles", href: "/careers" },
             ].map((link) => (
               <Link
                 key={link.href}
@@ -212,8 +197,8 @@ export default function SemiconductorPage() {
       </section>
 
       <CtaBanner
-        title="Partner With Akshaya Semiconductor Services"
-        subtitle="Connect with our team for chip-to-cloud engineering delivery and specialized semiconductor talent."
+        title="Partner With Akshaya Semiconductor Tech"
+        subtitle="Connect with our team for specialized semiconductor, VLSI, embedded, and engineering talent across the silicon lifecycle."
         primaryButtonText="Contact Us"
         primaryButtonHref="/contact"
         secondaryButtonText="Careers at ABIS"

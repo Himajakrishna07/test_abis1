@@ -2,42 +2,44 @@ import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/ServiceDetailTemplate";
 
 export const metadata: Metadata = {
-  title: "Executive Search & RPO",
+  title: "Recruitment Process Outsourcing (RPO) & Executive Search",
   description:
-    "Recruitment Process Outsourcing (RPO) and Executive Search solutions by Akshaya Business IT Solutions (ABIS) for senior leadership and enterprise hiring.",
+    "Recruitment Process Outsourcing (RPO), Managed Hiring, and Executive Search solutions by Akshaya Business IT Solutions (ABIS).",
   robots: { index: false, follow: false },
 };
 
 export default function ExecutiveSearchRpoPage() {
   return (
     <ServiceDetailTemplate
-      title="Executive Search & RPO"
-      tagline="End-to-end recruitment management and leadership hiring solutions"
+      title="RPO & Executive Search"
+      tagline="Dedicated recruitment support, scalable hiring solutions, and leadership search"
       image="/brand/Executive-Search.png"
-      imageAlt="Executive Search and RPO"
-      intro="ABIS partners with enterprises through Recruitment Process Outsourcing (RPO) and Executive Search — delivering end-to-end hiring management to improve recruiting efficiency alongside dedicated leadership search for senior management and executive positions."
+      imageAlt="Recruitment Process Outsourcing and Executive Search"
+      intro="ABIS provides recruitment process support designed to improve hiring coordination, sourcing capacity and recruitment execution, alongside dedicated leadership search for senior management and executive roles."
       highlights={[
-        "RPO: Talent Acquisition & Employer Branding",
-        "RPO: Candidate Screening & Recruitment Marketing",
-        "RPO: Hiring Analytics & Onboarding Support",
-        "Executive Search: CEO, CTO, CIO",
-        "Executive Search: VP Engineering & Delivery Head",
-        "Executive Search: Business Unit Head & Practice Director",
+        "End-to-End & Project-Based Recruitment Outsourcing",
+        "Dedicated Recruitment Teams",
+        "Volume and Niche Hiring",
+        "Talent acquisition and sourcing support",
+        "Candidate screening, interview scheduling & coordination",
+        "Recruitment marketing support & pipeline tracking",
+        "Offer, onboarding & vendor coordination",
+        "Executive Search: CEO, CTO, CIO, VP Engineering, Delivery Head",
       ]}
       bodyBlocks={[
         {
-          heading: "Recruitment Process Outsourcing (RPO)",
-          text: "End-to-end recruitment management designed to reduce cost-per-hire and improve recruiting efficiency. Our RPO Services cover Talent Acquisition, Employer Branding, Candidate Screening, Recruitment Marketing, Hiring Analytics, and Onboarding Support.",
+          heading: "Recruitment Process Outsourcing (RPO) & Managed Hiring",
+          text: "We provide dedicated recruitment support and scalable hiring solutions aligned with client workforce plans, hiring volumes and business objectives — covering talent acquisition and sourcing support, candidate screening and shortlisting, interview scheduling and coordination, recruitment marketing support, hiring pipeline tracking and reporting, offer and onboarding coordination, and vendor and workforce coordination.",
         },
         {
           heading: "Executive Search",
-          text: "Leadership hiring solutions for senior management and executive positions, including CEO, CTO, CIO, VP Engineering, Delivery Head, Business Unit Head, and Practice Director.",
+          text: "We support leadership and senior-level hiring through targeted search, market mapping and candidate engagement. Illustrative positions include CEO, CTO, CIO, VP Engineering, Delivery Head, Business Unit Head and Practice Director.",
         },
       ]}
       relatedLinks={[
-        { label: "Direct Hire / Permanent Staffing", href: "/services/permanent-recruitment" },
-        { label: "Staff Augmentation & VOP", href: "/services/contract-staffing" },
-        { label: "Who We Are", href: "/who-we-are" },
+        { label: "Permanent Recruitment & Executive Search", href: "/services/permanent-recruitment" },
+        { label: "Contract Staffing & Workforce Solutions", href: "/services/contract-staffing" },
+        { label: "About ABIS", href: "/who-we-are" },
         { label: "All Services", href: "/services" },
       ]}
     />

@@ -3,12 +3,12 @@ import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const benefits = [
-  "Learning Culture",
+  "Learning and Development",
   "Career Growth Opportunities",
-  "Industry Exposure",
+  "Industry and Technology Exposure",
   "Leadership Mentorship",
-  "Recognition Programs",
-  "Diverse Workforce",
+  "Recognition and Performance Programs",
+  "Collaborative and Diverse Work Environment",
 ];
 
 export default function LifeTeaser() {
@@ -34,7 +34,7 @@ export default function LifeTeaser() {
               Build Your Future <span className="text-gradient-blue">With ABIS</span>
             </h2>
             <p className="text-base text-fg-muted leading-relaxed">
-              Join a team passionate about innovation, collaboration, and excellence.
+              Join a team focused on collaboration, learning and professional growth. At ABIS, we value people who take ownership, contribute ideas and are committed to delivering meaningful outcomes for clients and colleagues.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {benefits.map((b) => (

@@ -73,10 +73,13 @@ export default function IndustriesPage() {
           <h2 className="text-lg font-bold text-fg mb-4">Related Capabilities</h2>
           <div className="flex flex-wrap gap-3">
             {[
-              { label: "Akshaya Semiconductor Services", href: "/semiconductor" },
+              { label: "IT & Digital Technology", href: "/it-digital-technology" },
+              { label: "Akshaya Semiconductor Tech", href: "/semiconductor" },
               { label: "Automotive & Mobility Solutions", href: "/automotive" },
+              { label: "AI, Data & Intelligent Technology", href: "/ai-data-technology" },
+              { label: "Model N Consulting & Managed Services", href: "/model-n" },
               { label: "Recruitment & Staffing Services", href: "/services" },
-              { label: "Who We Are", href: "/who-we-are" },
+              { label: "About ABIS", href: "/who-we-are" },
               { label: "Careers at ABIS", href: "/careers" },
             ].map((link) => (
               <Link

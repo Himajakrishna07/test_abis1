@@ -2,44 +2,44 @@ import type { Metadata } from "next";
 import ServiceDetailTemplate from "@/components/ServiceDetailTemplate";
 
 export const metadata: Metadata = {
-  title: "Direct Hire / Permanent Staffing",
+  title: "Permanent Recruitment & Executive Search",
   description:
-    "Direct Hire and Permanent Staffing solutions by Akshaya Business IT Solutions (ABIS) across Software, Cloud, Data & AI, Semiconductor, Automotive, Cyber Security, SAP & ERP, and Product Development.",
+    "Direct Hire, Permanent Staffing, and Executive Search solutions by Akshaya Business IT Solutions (ABIS) across Software, Cloud, Data & AI, Cybersecurity, SAP, Semiconductor, and Automotive Engineering.",
   robots: { index: false, follow: false },
 };
 
 export default function PermanentRecruitmentPage() {
   return (
     <ServiceDetailTemplate
-      title="Direct Hire / Permanent Staffing"
-      tagline="Attract and retain top talent through specialized permanent recruitment solutions"
+      title="Permanent Recruitment & Executive Search"
+      tagline="Direct Hire / Permanent Staffing and Executive Leadership Search"
       image="/brand/Recruitment-Services.png"
-      imageAlt="Direct Hire and Permanent Staffing"
-      intro="We help organisations attract and retain top talent through specialized permanent recruitment solutions. Our dedicated recruitment teams deliver industry-specific hiring support with fast turnaround times and compliance-driven processes."
+      imageAlt="Permanent Recruitment and Executive Search"
+      intro="ABIS helps organizations attract, assess and engage talent across technology and business-critical functions. Our recruitment solutions are aligned to the role, skill requirements, hiring volume and delivery timelines."
       highlights={[
-        "Software Development",
-        "Cloud & Infrastructure",
-        "Data & AI",
-        "Semiconductor",
-        "Automotive Engineering",
-        "Cyber Security",
-        "SAP & ERP",
-        "Product Development",
+        "Software Development and Product Engineering",
+        "Cloud, DevOps and Infrastructure",
+        "Data Engineering and Analytics",
+        "AI and Machine Learning",
+        "Cybersecurity",
+        "SAP and ERP",
+        "Semiconductor and VLSI",
+        "Embedded and Automotive Engineering",
       ]}
       bodyBlocks={[
         {
-          heading: "Industry-Specific Recruitment Expertise",
-          text: "Our specialized recruitment teams understand the technical requirements of Software Development, Cloud & Infrastructure, Data & AI, Semiconductor, Automotive Engineering, Cyber Security, SAP & ERP, and Product Development roles.",
+          heading: "Direct Hire / Permanent Staffing",
+          text: "We support permanent hiring through requirement understanding, talent mapping, sourcing, screening, interview coordination and offer-to-joining engagement across key technology and engineering hiring areas.",
         },
         {
-          heading: "PAN-India Network & Global Delivery",
-          text: "With a PAN-India talent network presence across multiple locations and operations supporting Hyderabad, Bengaluru, and USA clients, we connect enterprises with vetted permanent professionals.",
+          heading: "Executive Search",
+          text: "We support leadership and senior-level hiring through targeted search, market mapping and candidate engagement. Illustrative positions include CEO, CTO, CIO, VP Engineering, Delivery Head, Business Unit Head and Practice Director.",
         },
       ]}
       relatedLinks={[
-        { label: "Staff Augmentation & VOP", href: "/services/contract-staffing" },
-        { label: "Executive Search & RPO", href: "/services/executive-search-rpo" },
-        { label: "Semiconductor Services", href: "/semiconductor" },
+        { label: "Contract Staffing & Workforce Solutions", href: "/services/contract-staffing" },
+        { label: "RPO & Managed Hiring", href: "/services/executive-search-rpo" },
+        { label: "Akshaya Semiconductor Tech", href: "/semiconductor" },
         { label: "All Services", href: "/services" },
       ]}
     />

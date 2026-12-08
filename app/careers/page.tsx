@@ -9,17 +9,17 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Build Your Future With ABIS — Join a team passionate about innovation, collaboration, and excellence across Hyderabad, Bengaluru, and USA.",
+    "Build Your Future With ABIS — Join a team focused on collaboration, learning and professional growth across Hyderabad, Bengaluru, and USA.",
   robots: { index: false, follow: false },
 };
 
 const whyWorkWithUs = [
-  "Learning Culture",
+  "Learning and Development",
   "Career Growth Opportunities",
-  "Industry Exposure",
+  "Industry and Technology Exposure",
   "Leadership Mentorship",
-  "Recognition Programs",
-  "Diverse Workforce",
+  "Recognition and Performance Programs",
+  "Collaborative and Diverse Work Environment",
 ];
 
 export default function CareersPage() {
@@ -27,7 +27,7 @@ export default function CareersPage() {
     <>
       <PageHeader
         title="Build Your Future With ABIS"
-        subtitle="Join a team passionate about innovation, collaboration, and excellence. For job opportunities, email career@akshayaitsolutions.com."
+        subtitle="Join a team focused on collaboration, learning and professional growth. At ABIS, we value people who take ownership, contribute ideas and are committed to delivering meaningful outcomes for clients and colleagues."
         breadcrumbs={[{ label: "Careers" }]}
       />
 
@@ -60,7 +60,10 @@ export default function CareersPage() {
               Open Positions
             </h2>
             <p className="text-base text-fg-muted">
-              Browse opportunities across IT, VLSI, Embedded, Semiconductor, and AI.
+              Explore opportunities with ABIS across IT, VLSI, Embedded, Semiconductor, and AI. Share your profile with our recruitment team at{" "}
+              <a href="mailto:career@akshayaitsolutions.com" className="text-abis-blue font-semibold hover:underline">
+                career@akshayaitsolutions.com
+              </a>.
             </p>
           </div>
 
@@ -75,9 +78,9 @@ export default function CareersPage() {
           <div className="flex flex-wrap gap-3">
             {[
               { label: "Life at ABIS", href: "/life-at-abis" },
-              { label: "Who We Are", href: "/who-we-are" },
-              { label: "Semiconductor Services", href: "/semiconductor" },
-              { label: "Automotive Solutions", href: "/automotive" },
+              { label: "About ABIS", href: "/who-we-are" },
+              { label: "Akshaya Semiconductor Tech", href: "/semiconductor" },
+              { label: "Automotive & Mobility Solutions", href: "/automotive" },
               { label: "All Services", href: "/services" },
             ].map((link) => (
               <Link
@@ -94,8 +97,8 @@ export default function CareersPage() {
       </section>
 
       <CtaBanner
-        title="Let's Build the Future Together"
-        subtitle="Interested in joining ABIS or partnering with our team? Send your profile to career@akshayaitsolutions.com."
+        title="Build Your Future With ABIS"
+        subtitle="Explore opportunities with ABIS. Share your profile with our recruitment team at career@akshayaitsolutions.com."
         primaryButtonText="Contact Us"
         primaryButtonHref="/contact"
         secondaryButtonText="Explore Services"

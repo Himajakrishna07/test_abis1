@@ -14,20 +14,17 @@ export default function AboutTeaser() {
               Who <span className="text-gradient-blue">We Are</span>
             </h2>
             <p className="text-base text-fg-muted leading-relaxed">
-              Akshaya Business IT Solutions (ABIS) is a trusted talent and technology partner delivering workforce solutions, engineering services, and digital transformation initiatives across diverse industries.
+              Akshaya Business IT Solutions (ABIS) is a talent and technology solutions company delivering workforce solutions, engineering capabilities and technology services across multiple industries. Our service portfolio brings together recruitment and staffing, specialized engineering talent, consulting, corporate learning and technology solutions.
             </p>
             <p className="text-base text-fg-muted leading-relaxed">
-              Since inception, we have successfully supported organizations ranging from startups to Fortune 500 companies in building high-performing teams, accelerating project delivery, and achieving business objectives.
-            </p>
-            <p className="text-sm text-fg-subtle leading-relaxed">
-              Our expertise spans recruitment, staffing, engineering services, consulting, corporate learning, and technology solutions.
+              We support organizations in identifying the capabilities they need, accessing qualified professionals and scaling teams in line with project and business priorities. Our approach is built on collaboration, accountability, delivery discipline and long-term relationships.
             </p>
             <div className="pt-2">
               <Link
                 href="/who-we-are"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-abis-blue hover:text-abis-deep transition-colors group"
               >
-                About ABIS, Vision &amp; Mission <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                About ABIS, Vision, Mission &amp; Values <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>

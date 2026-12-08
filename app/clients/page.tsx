@@ -7,7 +7,7 @@ import { clients } from "@/data/clients";
 import { Info, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Clients",
+  title: "Clients & Case Studies",
   description:
     "Trusted by Industry Leaders — Enterprises, GCCs, Semiconductor, Automotive, and Technology organisations partnering with Akshaya Business IT Solutions (ABIS).",
   robots: { index: false, follow: false },
@@ -18,8 +18,8 @@ export default function ClientsPage() {
     <>
       <PageHeader
         title="Trusted by Industry Leaders"
-        subtitle="ABIS proudly partners with Fortune 500 organisations, EDA, Digital, AI, Global Capability Centres (GCCs), Semiconductor Companies, Product Engineering Firms, Automotive Leaders, Healthcare Enterprises, and Technology Innovators."
-        breadcrumbs={[{ label: "Clients" }]}
+        subtitle="ABIS works with organizations across IT services, digital technology, semiconductor, EDA, AI, Global Capability Centres, product engineering, automotive and other technology-driven sectors."
+        breadcrumbs={[{ label: "Clients & Case Studies" }]}
       />
 
       <section className="section-bg-white py-16 border-b border-abis-light">
@@ -31,7 +31,7 @@ export default function ClientsPage() {
                 Our Client Network
               </h2>
               <p className="mt-2 text-sm sm:text-base text-fg-muted leading-relaxed">
-                Explore the global enterprises and engineering innovators we partner with. Select any verified client tile to visit their official website.
+                We aim to build long-term client relationships through responsive delivery, domain-focused talent solutions and a collaborative engagement model. Select any verified client tile to visit their official website.
               </p>
             </div>
             <div className="inline-flex items-center self-start sm:self-auto px-4 py-1.5 rounded-full bg-abis-pale border border-abis-light text-xs font-semibold text-abis-navy shrink-0">
@@ -41,12 +41,12 @@ export default function ClientsPage() {
 
           <ClientTileGrid />
 
-          {/* Pending Case Studies placeholder */}
+          {/* Case Studies placeholder */}
           <div className="rounded-2xl bg-abis-offwhite border border-abis-light p-5 flex items-start gap-3 text-sm text-fg-muted shadow-card">
             <Info className="w-4 h-4 text-abis-blue shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <span className="font-semibold text-fg">Case Studies — Content pending from ABIS.</span>{" "}
-              Approved client case studies will be published here once finalised by ABIS leadership.
+              Approved client case studies covering Client/Industry, Business Challenge, ABIS Solution, Skills/Services Delivered, and Outcome will be published here once client approvals are finalised.
             </div>
           </div>
         </div>
@@ -58,10 +58,10 @@ export default function ClientsPage() {
           <div className="flex flex-wrap gap-3">
             {[
               { label: "Our Services", href: "/services" },
-              { label: "Semiconductor Services", href: "/semiconductor" },
-              { label: "Automotive Solutions", href: "/automotive" },
+              { label: "Akshaya Semiconductor Tech", href: "/semiconductor" },
+              { label: "Automotive & Mobility Solutions", href: "/automotive" },
               { label: "Industries We Serve", href: "/industries" },
-              { label: "Who We Are", href: "/who-we-are" },
+              { label: "About ABIS", href: "/who-we-are" },
             ].map((link) => (
               <Link
                 key={link.href}
@@ -78,7 +78,7 @@ export default function ClientsPage() {
 
       <CtaBanner
         title="Let's Build the Future Together"
-        subtitle="Partner with Akshaya Business IT Solutions (ABIS) for specialized staffing, engineering delivery, and technology services."
+        subtitle="Connect with ABIS to discuss your talent acquisition, workforce, engineering and technology requirements."
         primaryButtonText="Contact Us"
         primaryButtonHref="/contact"
         secondaryButtonText="Explore Services"

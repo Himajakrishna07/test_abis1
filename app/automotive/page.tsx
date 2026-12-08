@@ -16,9 +16,9 @@ const automotiveServices = [
     title: "Embedded Automotive Software",
     items: [
       "AUTOSAR Development",
-      "Embedded C/C++",
+      "Embedded C and C++",
       "Diagnostics",
-      "CAN & LIN Protocols",
+      "CAN and LIN Protocols",
       "Functional Safety",
       "ECU Development",
     ],
@@ -26,7 +26,7 @@ const automotiveServices = [
   {
     title: "EV Engineering",
     items: [
-      "Battery Management Systems",
+      "Battery Management Systems (BMS)",
       "Power Electronics",
       "Motor Control",
       "Charging Systems",
@@ -81,7 +81,7 @@ export default function AutomotivePage() {
       <PageHeader
         title="Automotive & Mobility Solutions"
         subtitle="Driving the Future of Connected Mobility"
-        breadcrumbs={[{ label: "Automotive & Mobility Solutions" }]}
+        breadcrumbs={[{ label: "Technology Practices" }, { label: "Automotive & Mobility Solutions" }]}
       />
 
       {/* Intro */}
@@ -90,7 +90,7 @@ export default function AutomotivePage() {
           <div className="max-w-3xl space-y-4">
             <span className="accent-line" />
             <p className="text-base sm:text-lg text-fg-muted leading-relaxed">
-              ABIS provides specialized staffing and engineering solutions for Automotive OEMs, Electric Vehicle Companies, and Product Engineering Organizations.
+              ABIS supports automotive OEMs, electric vehicle companies and product engineering organizations with specialized talent and engineering workforce solutions across embedded automotive software, EV systems and advanced driver-assistance technologies.
             </p>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function AutomotivePage() {
       <section className="section-bg-pale py-16 border-b border-abis-light">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight mb-8">
-            Automotive Engineering Services
+            Automotive Engineering Capabilities
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {automotiveServices.map((svc) => (
@@ -137,7 +137,7 @@ export default function AutomotivePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="card p-7 space-y-4">
-              <h3 className="text-lg font-bold text-fg">Standards</h3>
+              <h3 className="text-lg font-bold text-fg">Standards &amp; Frameworks</h3>
               <div className="flex flex-wrap gap-2.5">
                 {standards.map((std) => (
                   <span
@@ -193,12 +193,13 @@ export default function AutomotivePage() {
       {/* Related links */}
       <section className="section-bg-white py-12 border-b border-abis-light">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-lg font-bold text-fg mb-4">Related Services &amp; Industries</h2>
+          <h2 className="text-lg font-bold text-fg mb-4">Related Services &amp; Practices</h2>
           <div className="flex flex-wrap gap-3">
             {[
-              { label: "Akshaya Semiconductor Services", href: "/semiconductor" },
-              { label: "Direct Hire / Permanent Staffing", href: "/services/permanent-recruitment" },
-              { label: "Staff Augmentation & VOP", href: "/services/contract-staffing" },
+              { label: "Akshaya Semiconductor Tech", href: "/semiconductor" },
+              { label: "IT & Digital Technology", href: "/it-digital-technology" },
+              { label: "Permanent Recruitment & Executive Search", href: "/services/permanent-recruitment" },
+              { label: "Contract Staffing & Workforce Solutions", href: "/services/contract-staffing" },
               { label: "Industries We Serve", href: "/industries" },
               { label: "Careers at ABIS", href: "/careers" },
             ].map((link) => (
@@ -217,7 +218,7 @@ export default function AutomotivePage() {
 
       <CtaBanner
         title="Build Your Automotive & Mobility Teams With ABIS"
-        subtitle="Talk to us about AUTOSAR, EV engineering, ADAS, and embedded automotive staffing."
+        subtitle="Connect with ABIS to discuss AUTOSAR, EV engineering, ADAS, and embedded automotive workforce solutions."
         primaryButtonText="Contact Us"
         primaryButtonHref="/contact"
         secondaryButtonText="Explore Services"

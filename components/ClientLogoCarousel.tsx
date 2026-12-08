@@ -14,13 +14,13 @@ export default function ClientLogoCarousel() {
       <div className="max-w-7xl mx-auto px-6 mb-10 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-abis-light text-xs font-semibold text-abis-blue mb-4">
           <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-          Clients
+          Clients &amp; Case Studies
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-fg tracking-tight mb-3">
           Trusted by Industry Leaders
         </h2>
         <p className="text-sm sm:text-base text-fg-muted max-w-3xl mx-auto leading-relaxed">
-          ABIS proudly partners with Fortune 500 organisations, EDA, Digital, AI, Global Capability Centres (GCCs), Semiconductor Companies, Product Engineering Firms, Automotive Leaders, Healthcare Enterprises, and Technology Innovators.
+          ABIS works with organizations across IT services, digital technology, semiconductor, EDA, AI, Global Capability Centres, product engineering, automotive and other technology-driven sectors. We aim to build long-term client relationships through responsive delivery, domain-focused talent solutions and a collaborative engagement model.
         </p>
         <div className="mt-6">
           <Link
@@ -87,13 +87,13 @@ export default function ClientLogoCarousel() {
         </div>
       </div>
 
-      {/* Pending Case Studies placeholder block */}
+      {/* Case Studies placeholder block */}
       <div className="max-w-4xl mx-auto px-6 mt-8">
         <div className="rounded-2xl bg-white border border-abis-light p-5 flex items-start gap-3 text-sm text-fg-muted shadow-card">
           <Info className="w-4 h-4 text-abis-blue shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <span className="font-semibold text-fg">Case Studies — Content pending from ABIS.</span>{" "}
-            Approved client case studies will be published here once finalised by ABIS leadership.
+            Approved client engagements covering Client/Industry, Business Challenge, ABIS Solution, Skills/Services Delivered, and Outcome will be published here once client approvals are finalised.
           </div>
         </div>
       </div>

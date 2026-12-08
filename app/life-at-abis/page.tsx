@@ -8,17 +8,17 @@ import { CheckCircle2, Info, ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Life at ABIS",
   description:
-    "Build Your Future With ABIS — Learning Culture, Career Growth Opportunities, Industry Exposure, Leadership Mentorship, Recognition Programs, and Diverse Workforce.",
+    "Build Your Future With ABIS — Learning and Development, Career Growth Opportunities, Industry and Technology Exposure, Leadership Mentorship, Recognition Programs, and Collaborative Environment.",
   robots: { index: false, follow: false },
 };
 
 const whyWorkWithUs = [
-  "Learning Culture",
+  "Learning and Development",
   "Career Growth Opportunities",
-  "Industry Exposure",
+  "Industry and Technology Exposure",
   "Leadership Mentorship",
-  "Recognition Programs",
-  "Diverse Workforce",
+  "Recognition and Performance Programs",
+  "Collaborative and Diverse Work Environment",
 ];
 
 export default function LifeAtAbisPage() {
@@ -26,7 +26,7 @@ export default function LifeAtAbisPage() {
     <>
       <PageHeader
         title="Life at ABIS"
-        subtitle="Join a team passionate about innovation, collaboration, and excellence."
+        subtitle="Join a team focused on collaboration, learning and professional growth."
         breadcrumbs={[{ label: "Life at ABIS" }]}
       />
 
@@ -46,7 +46,7 @@ export default function LifeAtAbisPage() {
               <span className="accent-line" />
               <h2 className="text-2xl sm:text-3xl font-extrabold text-fg">Why Work With Us?</h2>
               <p className="text-base text-fg-muted leading-relaxed">
-                Build your future with Akshaya Business IT Solutions (ABIS). Join a team passionate about innovation, collaboration, and excellence across technology, staffing, and engineering services.
+                At ABIS, we value people who take ownership, contribute ideas and are committed to delivering meaningful outcomes for clients and colleagues.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {whyWorkWithUs.map((item) => (
@@ -92,7 +92,7 @@ export default function LifeAtAbisPage() {
           <div className="flex flex-wrap gap-3">
             {[
               { label: "Careers & Job Board", href: "/careers" },
-              { label: "Who We Are", href: "/who-we-are" },
+              { label: "About ABIS", href: "/who-we-are" },
               { label: "Services", href: "/services" },
               { label: "Contact Us", href: "/contact" },
             ].map((link) => (
@@ -111,7 +111,7 @@ export default function LifeAtAbisPage() {
 
       <CtaBanner
         title="Build Your Future With ABIS"
-        subtitle="Explore career opportunities or share your profile with our talent team."
+        subtitle="Explore opportunities with ABIS. Share your profile with our recruitment team."
         primaryButtonText="View Careers"
         primaryButtonHref="/careers"
         secondaryButtonText="Contact Us"

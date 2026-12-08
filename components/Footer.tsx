@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { MapPin, Mail, Globe2, ArrowRight } from "lucide-react";
+import { MapPin, Mail, Phone, Globe2, ArrowRight } from "lucide-react";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/67987576/";
 
@@ -26,7 +26,10 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="white" width={180} height={48} />
             <p className="text-sm text-blue-200 leading-relaxed max-w-sm">
-              Akshaya Business IT Solutions (ABIS) is a leading IT Staffing, Recruitment, Semiconductor Engineering, Digital Transformation, and Workforce Solutions company helping enterprises build future-ready teams.
+              Akshaya Business IT Solutions (ABIS) is a global workforce and technology solutions partner helping organizations build high-performing teams, accelerate innovation, and achieve business excellence.
+            </p>
+            <p className="text-xs text-blue-300 font-medium">
+              Because great businesses are built by great people.
             </p>
             <div className="pt-1">
               <a
@@ -42,18 +45,21 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services */}
+          {/* Services & Technology Practices */}
           <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-wide mb-4">Services</h3>
+            <h3 className="text-white font-semibold text-sm uppercase tracking-wide mb-4">Services &amp; Practices</h3>
             <ul className="space-y-2 text-sm text-blue-200">
               {[
-                { label: "Permanent Staffing", href: "/services/permanent-recruitment" },
-                { label: "Staff Augmentation & VOP", href: "/services/contract-staffing" },
-                { label: "Executive Search & RPO", href: "/services/executive-search-rpo" },
+                { label: "Permanent Recruitment", href: "/services/permanent-recruitment" },
+                { label: "Contract Staffing & VOP", href: "/services/contract-staffing" },
+                { label: "RPO & Executive Search", href: "/services/executive-search-rpo" },
+                { label: "IT & Digital / IMS", href: "/it-digital-technology" },
+                { label: "Akshaya SemiCon Tech", href: "/semiconductor" },
+                { label: "Automotive & Mobility", href: "/automotive" },
+                { label: "AI, Data & Intelligent Tech", href: "/ai-data-technology" },
+                { label: "Model N Consulting", href: "/model-n" },
                 { label: "Corporate Training", href: "/services/corporate-training" },
-                { label: "Application Development", href: "/services/application-development" },
-                { label: "Semiconductor Services", href: "/semiconductor" },
-                { label: "Automotive Solutions", href: "/automotive" },
+                { label: "App Dev & Managed Services", href: "/services/application-development" },
               ].map(({ label, href }) => (
                 <li key={href}>
                   <Link href={href} className="hover:text-white transition-colors">{label}</Link>
@@ -72,9 +78,10 @@ export default function Footer() {
             <h3 className="text-white font-semibold text-sm uppercase tracking-wide mb-4">Company</h3>
             <ul className="space-y-2 text-sm text-blue-200">
               {[
-                { label: "Who We Are", href: "/who-we-are" },
+                { label: "Home", href: "/" },
+                { label: "About ABIS", href: "/who-we-are" },
                 { label: "Industries", href: "/industries" },
-                { label: "Clients", href: "/clients" },
+                { label: "Clients & Case Studies", href: "/clients" },
                 { label: "Life at ABIS", href: "/life-at-abis" },
                 { label: "Careers", href: "/careers" },
                 { label: "Contact Us", href: "/contact" },
@@ -90,19 +97,25 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wide mb-4">Locations &amp; Contact</h3>
             <div className="space-y-3 text-sm text-blue-200 leading-relaxed">
-              <p className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-abis-light shrink-0" aria-hidden="true" />
-                <span>Hyderabad</span>
+              <p className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-abis-light shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Corporate Office: Hyderabad, India</span>
               </p>
-              <p className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-abis-light shrink-0" aria-hidden="true" />
-                <span>Bengaluru</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Globe2 className="w-4 h-4 text-abis-light shrink-0" aria-hidden="true" />
-                <span>USA</span>
+              <p className="flex items-start gap-2">
+                <Globe2 className="w-4 h-4 text-abis-light shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Bengaluru, India &bull; USA</span>
               </p>
               <div className="pt-2 space-y-2.5 text-xs">
+                <div>
+                  <span className="block text-blue-300 font-medium">Phone</span>
+                  <a
+                    href="tel:+919963320552"
+                    className="inline-flex items-center gap-1.5 text-blue-100 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-abis-light shrink-0" aria-hidden="true" />
+                    <span>+91 99633 20552</span>
+                  </a>
+                </div>
                 <div>
                   <span className="block text-blue-300 font-medium">For any queries</span>
                   <a
@@ -132,6 +145,12 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-blue-300">
           <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="tel:+919963320552"
+              className="flex items-center gap-1.5 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" /> +91 99633 20552
+            </a>
             <a
               href="mailto:hr@akshayaitsolutions.com"
               className="flex items-center gap-1.5 hover:text-white focus-visible:outline-none focus-visible:underline transition-colors"

@@ -1,13 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, Users, Briefcase } from "lucide-react";
+import { ArrowRight, Users, Briefcase, Cpu } from "lucide-react";
 
-const expertiseItems = [
-  { label: "Permanent Staffing", href: "/services/permanent-recruitment" },
-  { label: "Staff Augmentation", href: "/services/contract-staffing" },
-  { label: "Recruitment Process Outsourcing (RPO)", href: "/services/executive-search-rpo#rpo" },
-  { label: "Semiconductor Engineering Services", href: "/semiconductor" },
-  { label: "Automotive Engineering Solutions", href: "/automotive" },
-  { label: "Application Development & Managed Services", href: "/services/application-development" },
+const focusAreas = [
+  { label: "Permanent Recruitment & Executive Search", href: "/services/permanent-recruitment" },
+  { label: "Contract Staffing & Workforce Solutions", href: "/services/contract-staffing" },
+  { label: "RPO & Managed Hiring", href: "/services/executive-search-rpo" },
+  { label: "IT & Digital | IMS & Networking", href: "/it-digital-technology" },
+  { label: "Akshaya SemiCon Tech (Semiconductor & Embedded)", href: "/semiconductor" },
+  { label: "Automotive & Mobility Solutions", href: "/automotive" },
+  { label: "AI, Data & Intelligent Technology", href: "/ai-data-technology" },
+  { label: "Model N Consulting & Managed Services", href: "/model-n" },
+  { label: "Corporate Training & Skill Development", href: "/services/corporate-training" },
 ];
 
 export default function HeroSection() {
@@ -29,18 +32,32 @@ export default function HeroSection() {
               <span className="text-gradient-blue">Talent, Technology &amp; Innovation</span>
             </h1>
 
-            {/* Intro paragraphs from CEO outline */}
+            {/* CEO-approved Home intro paragraphs */}
             <div className="space-y-4 text-base sm:text-lg text-fg-muted leading-relaxed max-w-2xl">
               <p>
-                Akshaya Business IT Solutions (ABIS) is a leading IT Staffing, Recruitment, Semiconductor Engineering, Digital Transformation, and Workforce Solutions company helping enterprises build future-ready teams and accelerate business growth.
+                Akshaya Business IT Solutions (ABIS) is a global workforce and technology solutions partner helping organizations build high-performing teams, accelerate innovation, and achieve business excellence.
               </p>
               <p className="text-base text-fg-subtle leading-relaxed">
-                We partner with Fortune 500 companies, Global Capability Centres (GCCs), Product Engineering Organisations, AI, Embedded Semiconductor Companies, Automotive OEMs, and Technology Leaders to deliver exceptional talent and end-to-end business solutions.
+                With deep expertise across Information Technology, Engineering, Semiconductor, Embedded Systems, Automotive Technologies, Artificial Intelligence, and Digital Transformation, we deliver specialised talent and scalable workforce solutions to Fortune 500 companies, Global Capability Centres (GCCs), Product Engineering firms, and fast-growing technology enterprises worldwide.
+              </p>
+            </div>
+
+            {/* Specialized Division Callout */}
+            <div className="rounded-2xl bg-abis-offwhite border border-abis-light p-5 space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2 text-xs font-semibold text-abis-blue uppercase tracking-wider">
+                <Cpu className="w-4 h-4 shrink-0" aria-hidden="true" />
+                Specialized Semiconductor &amp; Embedded Engineering Division
+              </div>
+              <p className="text-sm text-fg-muted leading-relaxed">
+                <strong className="text-fg">Akshaya SemiCon Tech</strong>, the Semiconductor and Engineering Services division of ABIS, focuses on delivering niche talent and engineering solutions across the semiconductor product lifecycle.
+              </p>
+              <p className="text-xs font-semibold text-abis-navy italic">
+                Because great businesses are built by great people.
               </p>
             </div>
 
             {/* Audience paths + Primary CTA */}
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/contact"
                 className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm text-white bg-abis-blue hover:bg-abis-deep transition-colors shadow-btn hover:shadow-btn-hover active:scale-95"
@@ -66,15 +83,15 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right: Our Expertise quick links card */}
+          {/* Right: Core Focus Areas card */}
           <div className="lg:col-span-5 relative">
             <div className="card card-top-accent p-7 space-y-4">
               <div className="flex items-center justify-between">
-                <div className="text-xs font-semibold text-abis-blue uppercase tracking-wider">Core Focus Areas</div>
-                <span className="text-xs font-medium text-fg-subtle">India &amp; USA</span>
+                <div className="text-xs font-semibold text-abis-blue uppercase tracking-wider">Services &amp; Practices</div>
+                <span className="text-xs font-medium text-fg-subtle">India &bull; USA</span>
               </div>
               <div className="divide-y divide-abis-pale">
-                {expertiseItems.map((item) => (
+                {focusAreas.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
@@ -92,7 +109,7 @@ export default function HeroSection() {
                 href="/services"
                 className="flex items-center justify-between pt-2 border-t border-abis-light text-sm font-semibold text-abis-blue hover:text-abis-deep transition-colors group"
               >
-                View full expertise &amp; services
+                Explore all services &amp; delivery models
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>

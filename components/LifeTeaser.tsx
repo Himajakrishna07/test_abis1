@@ -9,6 +9,8 @@ const benefits = [
   "Leadership Mentorship",
   "Recognition and Performance Programs",
   "Collaborative and Diverse Work Environment",
+  "Fun @ Work",
+  "Festival and Birthday Celebrations",
 ];
 
 export default function LifeTeaser() {
